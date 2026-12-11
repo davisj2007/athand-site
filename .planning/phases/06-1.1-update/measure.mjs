@@ -8,20 +8,31 @@
 //   hero      phase 04.3 CNV-01 as launched: hero order and copy, the four chips,
 //             the 56px store slot holding the App Store badge (phase 05), and
 //             the hero frame's alt UA-1
-//   rows      UPD-01 to UPD-04: Home's five rows, row 2 with no screenshot,
-//             row 3 with the suggestion banner, two signal chips, and the
-//             reminder banner; only 01-home loads
+//   rows      UPD-01 to UPD-05: Home's five rows, row 2 with the ScanCard and
+//             the 1.1 04 frame (wave 2), row 3 with the suggestion banner, two
+//             signal chips, and the reminder banner; only 01-home and
+//             04-check-what-we-read load
 //   compare   UPD-01, UPD-04: the comparison with six rows at 320, 390, 1280,
 //             and 400% zoom, and its reading structure
 //   pricing   UPD-06: the Free and One-time purchase card on Home and Pricing,
 //             no 07-paywall-perks anywhere
-//   features  UPD-01 to UPD-04, FEAT-01: the Features page top, nine-link jump
-//             list, nine sections with their prose, stages, and the
-//             Accessibility frames
-//   label     UPD-04: the Expires soon label and the reminder banner are not
-//             color-only and meet AA contrast in light and dark
-//   shots     UPD-05: every page loads only 01-home and 02-person-top shots,
-//             and the suggest crop keeps rows 172 to 1595 of the 1.1 pair
+//   features  UPD-01 to UPD-05, FEAT-01: the Features page top, nine-link jump
+//             list, nine sections with their prose, one visual per stage (the
+//             wave 2 frames in Scanning, Codes and PDFs, and Reminders), and
+//             the Accessibility frames
+//   label     UPD-04: Home's reminder banner is not color-only and meets AA
+//             contrast in light and dark; after wave 2 no page has a live
+//             Expires soon label and Features has no live reminder banner
+//   shots     UPD-05: every page loads only the shots wave 2 places, and every
+//             measured crop computes to its rows
+//   top       UPD-05 (06-07): the Features page top frame is the 1.1
+//             02-person-top pair, full crop, alt UA-4
+//   keep      UPD-02, UPD-05 (06-08): the Scanning stage holds only the
+//             09-keep-something frame, keep crop, alt UA-6
+//   codes     UPD-03, UPD-05 (06-09): the Codes and PDFs stage holds only the
+//             11-check-pdf frame, pdf crop, alt UA-8
+//   reminder  UPD-04, UPD-05 (06-10): the Reminders stage holds only the
+//             08-reminder frame, reminder crop, alt UA-9
 //   wrap      no heading or paragraph on Home, Features, or Pricing ends on a
 //             one-word line (Support and the privacy overview already end
 //             paragraphs on the support address; BACKLOG.md)
@@ -177,8 +188,32 @@ const FE24 = "Sensitive numbers, such as passport numbers, account numbers, alar
 const BACKUP_FACTS = ["Your records and photos", "Saved wherever you like", "A one-time copy, not sync"];
 // UA-2, UA-3
 const PAIR_ALTS = ["Close view of the atHand home screen in Light appearance, with the Flight to Denver banner and Your People.", "The same view in Dark appearance."];
-// Wave 1 shots (decision 14): 02-person-top stays on the Features page top until wave 2.
-const SHOTS = ["01-home", "02-person-top"];
+// Wave 2 alt text, Draft at REVISE (CONTEXT.md, Copy drafts, wave 2); if Jake
+// edits one at approval, the ANSWERS or REVISE that records it updates it here.
+// UA-4
+const TOP_ALT = "Sam Rivera’s record in atHand. A Personal section lists full name, relationship, date of birth, and blood type. Below it, a Medical section has Scan and Upload buttons above the blood type and insurance details.";
+// UA-5
+const FIELDS_ALT = "The “Check what we read” screen for a health insurance card. It shows the card photo with a Retake photo link, “Health insurance card for Sam Rivera” with a Change link, and three fields read from the card: Member ID, Group number, and Insurance phone, each marked “Check this.”";
+// UA-6
+const KEEP_ALT = "The “What do you want to keep?” sheet. Below the title are a “Not sure? We’ll check” option and a People group listing Driver’s license, Passport, Health insurance card, and Medical record, each with what atHand reads from it.";
+// UA-8
+const PDF_ALT = "The “Check what we read” screen for a one-page medical record PDF for Sam Rivera. The Blood type field shows O+ selected and marked “Check this,” above the line it was read from, “Blood type: O+” on page 1.";
+// UA-9
+const REMINDER_ALT = "Close view of the atHand home screen. A banner reads “Your passport expires in 45 days.” Below the search field, Sam Rivera’s row under Your People shows Self and an Expires soon label.";
+// Measured crops (REVISE, 2026-12-11, on the wave 2 captures in
+// handoff/screenshots-1.1/; light and dark rows identical): [aspect-ratio,
+// object-position]. Each keeps rows top to bottom of 2868, so the position is
+// top / (2868 - height).
+const CROPS = {
+  suggest: ["1320 / 1424", "50% 11.911%"], // rows 172 to 1595 of 01-home
+  fields: ["1320 / 2128", "50% 23.243%"], // rows 172 to 2299 of 04-check-what-we-read
+  keep: ["1320 / 1886", "50% 24.44%"], // rows 240 to 2125 of 09-keep-something
+  pdf: ["1320 / 1969", "50% 19.132%"], // rows 172 to 2140 of 11-check-pdf
+  reminder: ["1320 / 861", "50% 19.631%"], // rows 394 to 1254 of 08-reminder
+};
+// Shots on the site after wave 2 (decision 15; 10-check-wifi has no capture,
+// STATE.md Blockers).
+const SHOTS = ["01-home", "02-person-top", "04-check-what-we-read", "08-reminder", "09-keep-something", "11-check-pdf"];
 const PAGES = ["index.html", "features.html", "pricing.html", "privacy-overview.html", "privacy.html", "support.html", "404.html"];
 
 const HEADINGS = "main :is(.hero h1, .section-title, .f-copy h3, .moment h3, .band h2, .fsec h2, .cmp-q, .prose h2, .prose h3, .page-top h1)";
@@ -249,7 +284,66 @@ async function scrollThrough(page) {
   await page.waitForLoadState("networkidle");
 }
 
-const shotsOf = (requests) => [...new Set(requests.map((u) => u.match(/\/(0\d-[a-z-]+?)-(?:light|dark)[^/]*\.(?:png|webp)/)?.[1]).filter(Boolean))];
+const shotsOf = (requests) => [...new Set(requests.map((u) => u.match(/\/(\d\d-[a-z-]+?)-(?:light|dark)[^/]*\.(?:png|webp)/)?.[1]).filter(Boolean))];
+
+// One frame alone on a stage: its crop, computed aspect-ratio and
+// object-position, one displayed image of the theme's file, its alt, and no
+// sideways overflow. The stage is found by selector on the page.
+async function frameOn(p, at, fail, stageSel, shot, crop, alt, state) {
+  const r = await p.evaluate((sel) => {
+    const st = document.querySelector(sel);
+    if (!st) return null;
+    const vw = document.documentElement.clientWidth;
+    const frames = [...st.querySelectorAll(".frame")];
+    return {
+      kids: [...st.children].map((c) => c.tagName + "." + [...c.classList].join(".")),
+      frames: frames.map((f) => {
+        const shown = [...f.querySelectorAll(".screen img")].filter((i) => getComputedStyle(i).display !== "none" && i.getBoundingClientRect().width > 0);
+        const box = f.getBoundingClientRect();
+        return {
+          crop: f.dataset.crop,
+          ratio: getComputedStyle(f.querySelector(".screen")).aspectRatio,
+          pos: shown[0] && getComputedStyle(shown[0]).objectPosition,
+          srcs: shown.map((i) => i.currentSrc || i.src),
+          alt: shown[0]?.alt,
+          imgs: f.querySelectorAll(".screen img").length,
+          left: box.left,
+          right: box.right,
+          width: Math.round(box.width),
+        };
+      }),
+      vw,
+      scroll: document.documentElement.scrollWidth > vw,
+      text: st.textContent.replace(/\s+/g, " ").trim(),
+    };
+  }, stageSel);
+  if (!r) return fail(`${at}: no ${stageSel}`);
+  if (r.kids.length !== 1 || !r.kids[0].startsWith("FIGURE.frame") || r.frames.length !== 1) return fail(`${at}: ${stageSel} holds ${r.kids.join(", ")}`);
+  const f = r.frames[0];
+  const want = CROPS[crop] || ["1320 / 2696", "50% 100%"];
+  if (f.crop !== crop) fail(`${at}: ${stageSel} crop ${f.crop}, want ${crop}`);
+  if (f.ratio !== want[0] || f.pos !== want[1]) fail(`${at}: ${stageSel} ${f.ratio} at ${f.pos}, want ${want.join(" at ")}`);
+  if (f.imgs !== 2 || f.srcs.length !== 1 || !new RegExp(`/${shot}-${state}[^/]*\\.webp`).test(f.srcs[0])) fail(`${at}: ${stageSel} shows ${JSON.stringify(f.srcs)} of ${f.imgs} images, want ${shot}-${state}`);
+  if (f.alt !== alt) fail(`${at}: ${stageSel} alt "${f.alt}"`);
+  if (r.text) fail(`${at}: ${stageSel} has text "${r.text}"`);
+  if (f.left < 16 - 0.5 || f.right > r.vw - 16 + 0.5 || r.scroll) fail(`${at}: ${stageSel} frame ${f.left} to ${f.right} of ${r.vw}`);
+  return f;
+}
+
+async function frameCheck(run, page, stageSel, shot, crop, alt) {
+  for (const width of [390, 1280]) {
+    for (const state of ["light", "dark"]) {
+      await run(page, state, width, async (p, at, fail, note, requests) => {
+        const f = await frameOn(p, at, fail, stageSel, shot, crop, alt, state);
+        if (f) note(`${at}: ${stageSel} frame ${f.width}px`);
+        await scrollThrough(p);
+        const shots = shotsOf(requests);
+        if (!shots.includes(shot)) fail(`${at}: ${shot} not requested`);
+        for (const s of shots) if (!SHOTS.includes(s)) fail(`${at}: requested ${s}`);
+      });
+    }
+  }
+}
 
 const checks = {
   async hero(run) {
@@ -354,6 +448,14 @@ const checks = {
             const banners = stage3 ? [...stage3.querySelectorAll(".banner")] : [];
             return {
               rows: rows.map((li) => ({ cls: li.className, h3: li.querySelector("h3")?.textContent.trim(), line: li.querySelector(".f-copy p")?.textContent.replace(/\s+/g, " ").trim(), imgs: li.querySelectorAll("img").length, frames: li.querySelectorAll(".frame").length })),
+              // Row 2's stage (06-07): the ScanCard, then the 04 frame.
+              stage2: rows[1]?.querySelector(".stage") ? [...rows[1].querySelector(".stage").children].map((c) => c.tagName + "." + [...c.classList].join(".") + (c.dataset.crop ? ":" + c.dataset.crop : "")) : [],
+              frame2: (() => {
+                const f = rows[1]?.querySelector(".frame");
+                if (!f) return null;
+                const shown = [...f.querySelectorAll(".screen img")].filter((i) => getComputedStyle(i).display !== "none" && i.getBoundingClientRect().width > 0);
+                return { imgs: f.querySelectorAll(".screen img").length, alts: [...f.querySelectorAll("img")].map((i) => i.alt), ratio: getComputedStyle(f.querySelector(".screen")).aspectRatio, pos: getComputedStyle(f.querySelector(".screen img")).objectPosition, shown: shown.map((i) => i.currentSrc || i.src) };
+              })(),
               controls: list.querySelectorAll("a, button, [tabindex], input").length,
               types: list.querySelector("ul.entities")?.getAttribute("aria-label"),
               typeLabels: texts("ul.entities > li", list),
@@ -376,11 +478,16 @@ const checks = {
           r.rows.forEach((x, i) => {
             if (!ROW_CLASSES[i].split(" ").every((c) => x.cls.split(/\s+/).includes(c))) fail(`${at}: row ${i + 1} class "${x.cls}"`);
             if (x.line !== ROW_LINES[i]) fail(`${at}: row ${i + 1} line "${x.line}"`);
-            if (x.imgs || x.frames) fail(`${at}: row ${i + 1} has ${x.imgs} images in ${x.frames} frames`);
+            const wantImgs = i === 1 ? [2, 1] : [0, 0];
+            if (x.imgs !== wantImgs[0] || x.frames !== wantImgs[1]) fail(`${at}: row ${i + 1} has ${x.imgs} images in ${x.frames} frames`);
           });
           if (r.controls) fail(`${at}: ${r.controls} controls inside the rows`);
           if (r.types !== "Record types" || !same(r.typeLabels, TYPES) || !r.typeBadges) fail(`${at}: record types ${r.types}: ${r.typeLabels.join(" | ")}`);
           if (!same(r.mock, [["Check what we read"], ["Change anything that’s wrong before you save."], ["What we read"], ["Member ID", "Group number"], ["XYZ000000000", "00000"]])) fail(`${at}: row 2 card ${JSON.stringify(r.mock)}`);
+          if (!same(r.stage2, ["DIV.mock", "FIGURE.frame.frame-sm:fields"])) fail(`${at}: row 2 stage ${r.stage2.join(", ")}`);
+          if (!r.frame2 || r.frame2.imgs !== 2 || r.frame2.alts.some((a) => a !== FIELDS_ALT) || r.frame2.ratio !== CROPS.fields[0] || r.frame2.pos !== CROPS.fields[1]) fail(`${at}: row 2 frame ${JSON.stringify(r.frame2)}`);
+          else if (width === 1280 && (r.frame2.shown.length !== 1 || !r.frame2.shown[0].includes(`04-check-what-we-read-${state}`))) fail(`${at}: row 2 frame shows ${r.frame2.shown.join(", ")}`);
+          else if (width === 390 && r.frame2.shown.length) fail(`${at}: row 2 frame shows below the breakpoint`);
           if (r.stage3.length !== 3 || !r.stage3[0].startsWith("DIV.banner") || !r.stage3[1].startsWith("UL.chips") || !/^DIV\.banner.*\breminder\b/.test(r.stage3[2])) fail(`${at}: row 3 stage order ${r.stage3.join(", ")}`);
           if (r.banners.length !== 2) fail(`${at}: row 3 has ${r.banners.length} banners`);
           else {
@@ -395,7 +502,8 @@ const checks = {
           if (!r.svgs) fail(`${at}: an icon in the rows is not aria-hidden`);
           await scrollThrough(p);
           const shots = shotsOf(requests);
-          if (!same(shots, ["01-home"])) fail(`${at}: Home requested shots ${shots.join(", ")}`);
+          const wantShots = width === 1280 ? ["01-home", "04-check-what-we-read"] : ["01-home"];
+          if (!same(shots.sort(), wantShots)) fail(`${at}: Home requested shots ${shots.join(", ")}`);
           note(`${at}: shots ${shots.join(", ")}`);
         });
       }
@@ -581,7 +689,7 @@ const checks = {
                     ? [...st.querySelectorAll(".frame")].map((f) => ({
                         crop: f.dataset.crop,
                         imgs: f.querySelectorAll(".screen img").length,
-                        shown: shownImgs(f).map((i) => (i.currentSrc || i.src).match(/01-home-(light|dark)/)?.[1]),
+                        shown: shownImgs(f).map((i) => (i.currentSrc || i.src).match(/\d\d-[a-z-]+?-(light|dark)/)?.[1]),
                         alt: f.querySelector("img")?.alt,
                         caption: f.querySelector("figcaption")?.textContent.trim(),
                         width: Math.round(f.getBoundingClientRect().width),
@@ -595,7 +703,7 @@ const checks = {
           if (r.topFrames.length !== 1) fail(`${at}: ${r.topFrames.length} page-top frames`);
           else {
             const f = r.topFrames[0];
-            if (f.crop !== "full" || !f.stage || f.srcs.length !== 1 || !/02-person-top-(light|dark)/.test(f.srcs[0]) || !f.alt?.startsWith("Sam Rivera’s record in atHand.")) fail(`${at}: page-top frame ${JSON.stringify(f)}`);
+            if (f.crop !== "full" || !f.stage || f.srcs.length !== 1 || !/02-person-top-(light|dark)/.test(f.srcs[0]) || f.alt !== TOP_ALT) fail(`${at}: page-top frame ${JSON.stringify(f)}`);
           }
           if (!r.nav || r.nav.label !== "On this page" || !same(r.nav.links, JUMP.map(([t, id]) => [t, "#" + id]))) fail(`${at}: jump list ${JSON.stringify(r.nav)}`);
           if (r.secs.length !== 9) return fail(`${at}: ${r.secs.length} section.fsec`);
@@ -608,14 +716,18 @@ const checks = {
             if (PROSE[id] && !same(s.prose, PROSE[id])) fail(`${at}: ${id} prose:\n  ${s.prose.join("\n  ")}`);
             const fe24 = s.prose.includes(FE24);
             if (fe24 !== (id === "hidden")) fail(`${at}: FE24 ${fe24 ? "in" : "not in"} ${id}`);
-            if (s.imgs !== (id === "accessibility" ? 2 : 0)) fail(`${at}: section ${id} has ${s.imgs} images`);
+            // Wave 2: one frame (a light and a dark image) on the Scanning,
+            // Codes and PDFs, and Reminders stages; the fixed pair in Accessibility.
+            if (s.imgs !== (["scanning", "codes-and-pdfs", "reminders", "accessibility"].includes(id) ? 2 : 0)) fail(`${at}: section ${id} has ${s.imgs} images`);
           });
           const [rec, scan, codes, sug, rem, hid, lock, back, acc] = r.secs;
           if (!rec.types || rec.types[0] !== "Record types" || !same(rec.types[1], TYPES)) fail(`${at}: records stage ${JSON.stringify(rec.types)}`);
-          if (!same(scan.mock, ["Check what we read", "Change anything that’s wrong before you save.", "What we read", "Member ID", "XYZ000000000", "Group number", "00000"])) fail(`${at}: scanning card ${scan.mock.join(" | ")}`);
-          if (!same(codes.mock, ["Read on your iPhone"]) || !same(codes.facts, CODE_FACTS) || !codes.factIcons) fail(`${at}: codes card ${codes.mock.join(" | ")}; ${codes.facts.join(" | ")}`);
+          // Wave 2 frames (06-08 to 06-10); each stage holds that frame alone.
+          const wave2 = [[scan, "keep", KEEP_ALT], [codes, "pdf", PDF_ALT], [rem, "reminder", REMINDER_ALT]];
+          for (const [sec, crop, alt] of wave2) {
+            if (sec.kids.length !== 1 || !sec.kids[0].startsWith("FIGURE.frame") || sec.frames.length !== 1 || sec.frames[0].crop !== crop || sec.frames[0].alt !== alt || sec.mock.length || sec.facts.length || sec.banners.length) fail(`${at}: ${sec.id} stage ${sec.kids.join(", ")} ${JSON.stringify(sec.frames)}`);
+          }
           if (!same(sug.banners, [BANNER]) || !same(sug.chips, [["What suggestions use", SIGNALS]])) fail(`${at}: suggestions stage ${sug.banners.join(" | ")} ${JSON.stringify(sug.chips)}`);
-          if (!same(rem.banners, [REMINDER]) || !same(rem.mock, ["Sam Rivera", "Self", "Expires soon"]) || !/^DIV\.banner.*\breminder\b/.test(rem.kids[0] || "") || !(rem.kids[1] || "").startsWith("DIV.mock")) fail(`${at}: reminders stage ${rem.kids.join(", ")}: ${rem.banners.join(" | ")}; ${rem.mock.join(" | ")}`);
           if (!same(hid.pairs, ["Masked", "Revealed"])) fail(`${at}: hidden stage ${hid.pairs.join(" | ")}`);
           if (!lock.lockGlyph || !same(lock.chips, [["Ways to unlock", UNLOCK]])) fail(`${at}: app lock stage ${JSON.stringify(lock.chips)}`);
           if (!same(back.mock, ["Encrypted backup", "Protected by a passphrase you choose"]) || !same(back.facts, BACKUP_FACTS) || !back.factIcons) fail(`${at}: backups card ${back.mock.join(" | ")}; ${back.facts.join(" | ")}`);
@@ -623,7 +735,7 @@ const checks = {
             { crop: "suggest", imgs: 1, shown: ["light"], alt: PAIR_ALTS[0], caption: "Light" },
             { crop: "suggest", imgs: 1, shown: ["dark"], alt: PAIR_ALTS[1], caption: "Dark" },
           ];
-          if (!same(acc.frames.map(({ width: _, ...f }) => f), want)) fail(`${at}: accessibility frames ${JSON.stringify(acc.frames)}`);
+          if (!same(acc.frames.map(({ width: _, ...f }) => f), want.map((w) => ({ ...w, crop: "suggest" })))) fail(`${at}: accessibility frames ${JSON.stringify(acc.frames)}`);
           else if (acc.frames.some((f) => f.width > 220 || f.width < 120)) fail(`${at}: accessibility frame widths ${acc.frames.map((f) => f.width).join(", ")}`);
           await scrollThrough(p);
           const shots = shotsOf(requests);
@@ -682,8 +794,9 @@ const checks = {
               const reminders = [...document.querySelectorAll("main .banner.reminder")].map((el) => ({ icon: !!el.querySelector("svg[aria-hidden=true]"), controls: el.querySelectorAll("a, button, [tabindex]").length }));
               return { warning, labels, banners, reminders };
             });
-            const wantLabels = page === "features.html" ? 1 : 0;
-            if (r.labels.length !== wantLabels) fail(`${at}: ${r.labels.length} Expires soon labels`);
+            // After 06-10 the label shows only inside the 08-reminder frame, so
+            // no page has a live label; Home keeps the one live reminder banner.
+            if (r.labels.length !== 0) fail(`${at}: ${r.labels.length} Expires soon labels`);
             for (const l of r.labels) {
               if (l.text !== "Expires soon" || !l.icon) fail(`${at}: label "${l.text}", icon ${l.icon}`);
               if (l.color !== r.warning || l.border !== r.warning || l.borderWidth < 1) fail(`${at}: label ${l.color} with ${l.borderWidth}px ${l.border} border, want ${r.warning}`);
@@ -691,7 +804,8 @@ const checks = {
               if (l.ratio < 4.5) fail(`${at}: label contrast ${l.ratio}`);
               note(`${at}: Expires soon contrast ${l.ratio}`);
             }
-            if (r.reminders.length !== 1) fail(`${at}: ${r.reminders.length} reminder banners`);
+            const wantReminders = page === "index.html" ? 1 : 0;
+            if (r.reminders.length !== wantReminders) fail(`${at}: ${r.reminders.length} reminder banners`);
             for (const b of r.reminders) if (!b.icon || b.controls) fail(`${at}: reminder banner icon ${b.icon}, ${b.controls} controls`);
             for (const c of r.banners) if (c < 4.5) fail(`${at}: banner contrast ${c}`);
           });
@@ -711,7 +825,7 @@ const checks = {
         );
         for (const f of r) {
           if (f.crop === "perks") fail(`${at}: perks frame`);
-          if (f.crop === "suggest" && (f.ratio !== "1320 / 1424" || f.pos !== "50% 11.911%")) fail(`${at}: suggest crop ${f.ratio} at ${f.pos}`);
+          if (CROPS[f.crop] && (f.ratio !== CROPS[f.crop][0] || f.pos !== CROPS[f.crop][1])) fail(`${at}: ${f.crop} crop ${f.ratio} at ${f.pos}`);
         }
         await scrollThrough(p);
         const shots = shotsOf(requests);
@@ -719,6 +833,22 @@ const checks = {
         note(`${at}: shots ${shots.join(", ") || "none"}`);
       });
     }
+  },
+
+  async top(run) {
+    await frameCheck(run, "features.html", "main .page-top-visual .stage", "02-person-top", "full", TOP_ALT);
+  },
+
+  async keep(run) {
+    await frameCheck(run, "features.html", "main section.fsec[aria-labelledby=scanning] .fsec-top .stage", "09-keep-something", "keep", KEEP_ALT);
+  },
+
+  async codes(run) {
+    await frameCheck(run, "features.html", "main section.fsec[aria-labelledby=codes-and-pdfs] .fsec-top .stage", "11-check-pdf", "pdf", PDF_ALT);
+  },
+
+  async reminder(run) {
+    await frameCheck(run, "features.html", "main section.fsec[aria-labelledby=reminders] .fsec-top .stage", "08-reminder", "reminder", REMINDER_ALT);
   },
 
   async wrap(run) {
