@@ -132,7 +132,8 @@ A one-time copy, not sync
 Light
 Dark
 # Alt text: A2 page top; F-A1 and F-A2 the Light and dark frames (phase 04.3)
-alt: Sam Rivera’s record in atHand. A Personal section lists full name, relationship, and date of birth, followed by Medical and Documents sections, each with Scan and Upload buttons.
+# UA-4 (phase 06 wave 2, 06-07): the 1.1 02-person-top pair replaces A2
+alt: Sam Rivera’s record in atHand. A Personal section lists full name, relationship, date of birth, and blood type. Below it, a Medical section has Scan and Upload buttons above the blood type and insurance details.
 alt: Close view of the atHand home screen in Light appearance, with the Flight to Denver banner and Your People.
 alt: The same view in Dark appearance.
 # Phase 05 (App Store badge, PRs #55 to #57): the badge link, and its two decorative images (empty alt)

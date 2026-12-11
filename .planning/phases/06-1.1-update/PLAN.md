@@ -1,6 +1,6 @@
 # Phase 06: 1.1-update - Plan
 
-Status: Approved for wave 2 (Jake, 2026-12-11, answers on PR #62; in force when PR #62 merges). Wave 1 executed under Jake's approval of 2026-12-10.
+Status: Approved 2026-12-11 (Jake approved the plan, including the REVISE for wave 2, PR #62, in the wave 2 EXECUTE prompt). Wave 1 executed under Jake's approval of 2026-12-10.
 
 ## Goal
 
@@ -238,7 +238,7 @@ The 1.1 captures (decision 15), taken at REVISE on 2026-12-11 (Facts confirmed a
 
 If an alt text or UF-7 changes later, the session that records it updates the string in CONTEXT.md, in the task below, and in measure.mjs (TOP_ALT, FIELDS_ALT, KEEP_ALT, PDF_ALT, REMINDER_ALT, or PROSE.scanning) together.
 
-- [ ] 06-07: The 02-person-top and 04-check-what-we-read retakes
+- [x] 06-07: The 02-person-top and 04-check-what-we-read retakes
   Requirements: UPD-05
   Files: src/assets/shots/02-person-top-light.png, 02-person-top-dark.png, 04-check-what-we-read-light.png, 04-check-what-we-read-dark.png (replaced), src/components/PhoneFrame.astro, src/styles/site.css, src/pages/index.astro, src/pages/features.astro, .planning/phases/04-visuals-and-polish/copy/index.txt, features.txt
   Copy entries: UA-4, UA-5
