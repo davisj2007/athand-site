@@ -4,7 +4,7 @@ import Base from "../layouts/Base.astro";
 <Base title="Privacy policy | atHand" description="How atHand handles your information. The short version: your information stays on your iPhone, and the developer cannot see it.">
   <div class="container"><div class="prose page-text">
     <h1>Privacy policy</h1>
-    <p class="meta">Last updated: October 23, 2026</p>
+    <p class="meta">Last updated: December 10, 2026</p>
     <p class="lede">atHand is built so that your personal information stays on your iPhone. The developer runs no server, offers no account, and cannot see anything you store in the app.</p>
 
     <h2>Who this applies to</h2>
@@ -12,7 +12,7 @@ import Base from "../layouts/Base.astro";
 
     <h2>In short</h2>
     <ul>
-      <li>The information you enter or scan is stored only on your iPhone. The app never sends it to the developer or anyone else.</li>
+      <li>The information you enter, scan, or import is stored only on your iPhone. The app never sends it to the developer or anyone else.</li>
       <li>There is no account and no sign-in.</li>
       <li>The developer added no advertising, tracking, analytics, or crash-reporting tools to atHand.</li>
       <li>atHand connects to outside services only to verify your purchase, to send anonymous diagnostics from its scanning library, and, if you allow location, to look up the name of a nearby place. Each one is described below.</li>
@@ -21,15 +21,17 @@ import Base from "../layouts/Base.astro";
     <h2>What the developer receives</h2>
     <p>I do not receive any of the information you store in atHand. I operate no server, so there is nowhere for the app to send it to me. I do receive:</p>
     <ul>
-      <li>Email you send to support. I use your address and message only to reply to you.</li>
+      <li>Email you send to support, including from Contact support in atHand’s Settings, which adds nothing to your message. I use your address and message only to reply to you.</li>
       <li>Sales and app reports that Apple provides to every developer through App Store Connect. These are aggregated and do not identify you.</li>
     </ul>
 
     <h2>What stays on your iPhone</h2>
-    <p>The information you add to atHand, such as people, vehicles, pets, homes, financial accounts, contacts, and photos, is stored only on your iPhone, in app-private storage that other apps cannot read. The only way it leaves your iPhone is inside an encrypted backup file that you choose to export and share.</p>
+    <p>The information you add to atHand, such as people, vehicles, pets, homes, financial accounts, contacts, photos, and PDFs, is stored only on your iPhone, in app-private storage that other apps cannot read. The only way it leaves your iPhone is inside an encrypted backup file that you choose to export and share.</p>
+    <p>Expiration reminders are worked out on your iPhone from the dates in your records, and need no permission.</p>
 
-    <h2>Document scanning</h2>
-    <p>You can scan documents such as driver’s licenses, passports, insurance cards, VINs, vaccine records, utility bills, payment cards, and business cards. Text and barcode recognition runs entirely on your iPhone using Google ML Kit. Your images and the text read from them are never sent anywhere.</p>
+    <h2>Documents, PDFs, and codes</h2>
+    <p>You can scan documents such as driver’s licenses, passports, insurance cards, VINs, vaccine records, utility bills, payment cards, and business cards, choose a photo, or choose a PDF. Text, barcode, and QR code recognition runs entirely on your iPhone using Google ML Kit, and atHand reads the text in a PDF on your iPhone with Apple’s PDFKit. atHand never sends your images, PDFs, or the text and codes read from them.</p>
+    <p>If a QR code holds a web address, atHand keeps it as a link. The link opens only when you tap it and confirm the full address, and atHand never opens it on its own.</p>
 
     <h2>Connections to outside services</h2>
     <h3>Purchases (Apple and RevenueCat)</h3>
@@ -45,7 +47,7 @@ import Base from "../layouts/Base.astro";
     <h3>Camera and photos</h3>
     <p>Used to scan documents and attach photos to your records. Images stay on your iPhone.</p>
     <h3>Calendar</h3>
-    <p>If you allow it, atHand compares upcoming event titles with a keyword list on your iPhone to suggest relevant records. Event data is not stored or sent anywhere.</p>
+    <p>If you allow it, atHand compares upcoming event titles with a keyword list on your iPhone to suggest relevant records. Event data is not stored or sent anywhere. You can turn suggestions off in atHand’s Settings with Use suggestions. While it is off, atHand doesn’t read your calendar or location.</p>
     <h3>Location</h3>
     <p>Used only for the place lookup described above.</p>
     <h3>Face ID or device passcode</h3>

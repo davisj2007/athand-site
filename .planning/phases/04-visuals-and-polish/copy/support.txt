@@ -84,8 +84,8 @@ No. atHand uses Face ID, Touch ID, or your device passcode, never a separate pas
 Why can’t I turn on the app lock?
 # S39
 The lock needs Face ID, Touch ID, or a device passcode. If none is set up, set a passcode in iPhone Settings, then turn the lock on in atHand.
-# S40
-Scanning
+# S40: "Scanning" became "Adding documents" in phase 06 (US-3); the id stays #scanning
+Adding documents
 # S41
 Which documents can I scan?
 Driver’s licenses, passports, insurance cards, VINs, vaccine records, utility bills, payment cards, and business cards.
@@ -99,18 +99,20 @@ Yes. When you add a record, choose Enter manually.
 # S45
 Are my scans sent anywhere?
 # S46
-No. Recognition runs on your iPhone, and atHand never sends your scans, photos, or the text read from them. The scanning library does send Google anonymous diagnostics, described in the privacy policy.
+!No. Recognition runs on your iPhone, and atHand never sends your scans, photos, or the text read from them. The scanning library does send Google anonymous diagnostics, described in the privacy policy.
 href: /privacy.html
 # S47
 Suggestions
 # S48
 How do suggestions work?
 # S49
-atHand compares signals such as the time of day and, if you allow them, your calendar and location with your records, on your iPhone. If you allow location, Apple’s geocoding service returns the name of a nearby place. When nothing matches with confidence, atHand shows no suggestion banner.
+!atHand compares signals such as the time of day and, if you allow them, your calendar and location with your records, on your iPhone. If you allow location, Apple’s geocoding service returns the name of a nearby place. When nothing matches with confidence, atHand shows no suggestion banner.
 # S50
 How do I turn suggestions off?
 # S51
-In atHand’s Settings, under Contextual Surfacing, set Context mode to Off.
+!In atHand’s Settings, under Contextual Surfacing, set Context mode to Off.
+!Contextual Surfacing
+!Context mode
 # S52
 Permissions and your data
 # S53
@@ -138,5 +140,37 @@ href: #purchases
 href: #app-lock
 href: #scanning
 href: #suggestions
+href: #reminders
 href: #permissions
 href: #about
+# Phase 06 (CONTEXT.md, Copy drafts, Approved 2026-12-10): US-1 jump list texts, then US-2 and US-4 to US-16 in page order
+Backups
+Purchases
+App lock
+Suggestions
+Reminders
+Permissions and your data
+About atHand
+Can I leave while a backup or restore is running?
+No. atHand shows the progress until it finishes, and you stay on that screen until it does.
+How do I add a document?
+Tap Keep something at the bottom of Home and pick what you want to keep, or choose “Not sure? We’ll check” and atHand works out what it is when it can. Scan it, choose a photo, or choose a PDF, then pick who or what it is for. You check what atHand read before anything is saved.
+Driver’s licenses, passports, insurance cards, VINs, vaccine records, utility bills, payment cards, and business cards. atHand also reads QR codes and barcodes, and blood type from a medical record PDF.
+Can I add a PDF?
+Yes. Choose a PDF from Files for any document. atHand reads blood type from a medical record PDF and shows the line it found, so you can check it before saving. Other PDFs are kept on the record without being read.
+What does atHand do with a QR code?
+atHand uses a QR code or barcode only when it can tell what it holds. A Wi-Fi code fills in a home’s network name and password, and a contact code fills in a contact. A web address is kept as a link that opens only after you tap it and confirm the full address. Plain text or a number is kept as a field, and anything else is kept as a photo, with no guess.
+No. Recognition runs on your iPhone, including for PDFs and QR codes, and atHand never sends your scans, photos, PDFs, or the text read from them. The scanning library does send Google anonymous diagnostics, described in the privacy policy.
+If you allow them, atHand compares upcoming calendar events with a keyword list and works out what kind of place you are near, on your iPhone. If you allow location, Apple’s geocoding service returns the name of a nearby place. When something matches, a banner on Home says your information is ready. When nothing matches with confidence, atHand shows no banner.
+In atHand’s Settings, under Contextual Suggestions, turn off Use suggestions. While it is off, atHand doesn’t read your calendar or location. Expiration reminders still show.
+Expiration reminders
+Which dates does atHand remind me about?
+Expiration dates for driver’s licenses, passports, TSA PreCheck and Global Entry, insurance cards, vehicle registrations, and pet vaccines. A reminder shows on Home and on the record 6 months before a passport expires, 60 days before anything else expires, and after the date has passed until you change it.
+Do reminders need suggestions turned on?
+No. Reminders show whether Use suggestions is on or off, and need no permission. atHand doesn’t send notifications; you see reminders when you open the app.
+How do I dismiss a reminder?
+Tap Dismiss reminder on the banner, or dismiss it in the Expiring soon list. It comes back at the next step: 30 days before the date, then on the date. The label on the record stays while the date is near or past.
+Where can I see how atHand works again?
+In atHand’s Settings, under About, tap How atHand works to see the cards from setup again.
+Can I contact support from the app?
+Yes. In atHand’s Settings, under About, tap Contact support. It opens Mail addressed to support@athandapp.com, and nothing is added to your message.

@@ -175,7 +175,7 @@ Copy, privacy, live cards, the 1.1 Home pair, and the removal of the 1.0 frame a
   Acceptance: measure features, label, shots, and wrap pass; the page has nine sections with one stage each; the old anchors #scanning and #suggestions still land on their sections; no Features string names time of day, weekday, Scan to add, or Suggested for you.
   Verify command: `! grep -niE 'time of day|weekday|scan to add|suggested for you|light-and-dark|opened recently' src/pages/features.astro && npm run build && npm run check && node scripts/check-text.mjs dist/features.html .planning/phases/04-visuals-and-polish/copy/features.txt && for c in features label shots wrap; do node .planning/phases/06-1.1-update/measure.mjs $c || exit 1; done && npm run check:links && npm run check:layout && npm run check:a11y`
 
-- [ ] 06-06: Privacy policy, privacy overview, and Support
+- [x] 06-06: Privacy policy, privacy overview, and Support
   Requirements: UPD-01, UPD-02, UPD-03, UPD-04, UPD-07, UPD-08
   Files: src/pages/privacy.astro, src/pages/privacy-overview.astro, src/pages/support.astro, scripts/check-main-text.mjs, .planning/phases/04-visuals-and-polish/copy/privacy.txt (new), privacy-overview.txt, support.txt
   Copy entries: UPP-1 to UPP-9, UPO-1 to UPO-5, US-1 to US-16

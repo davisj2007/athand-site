@@ -8,8 +8,9 @@ const jump = [
   { href: "#backups", text: "Backups" },
   { href: "#purchases", text: "Purchases" },
   { href: "#app-lock", text: "App lock" },
-  { href: "#scanning", text: "Scanning" },
+  { href: "#scanning", text: "Adding documents" },
   { href: "#suggestions", text: "Suggestions" },
+  { href: "#reminders", text: "Reminders" },
   { href: "#permissions", text: "Permissions and your data" },
   { href: "#about", text: "About atHand" },
 ];
@@ -56,6 +57,9 @@ const jump = [
     <h3>What does a backup include?</h3>
     <p>Your records and their photos. A backup never includes your purchase, your settings, or your app lock setting.</p>
 
+    <h3>Can I leave while a backup or restore is running?</h3>
+    <p>No. atHand shows the progress until it finishes, and you stay on that screen until it does.</p>
+
     <h2 id="purchases">Purchases</h2>
 
     <h3>How much does atHand cost?</h3>
@@ -87,10 +91,19 @@ const jump = [
     <h3>Why can’t I turn on the app lock?</h3>
     <p>The lock needs Face ID, Touch ID, or a device passcode. If none is set up, set a passcode in iPhone Settings, then turn the lock on in atHand.</p>
 
-    <h2 id="scanning">Scanning</h2>
+    <h2 id="scanning">Adding documents</h2>
+
+    <h3>How do I add a document?</h3>
+    <p>Tap Keep something at the bottom of Home and pick what you want to keep, or choose “Not sure? We’ll check” and atHand works out what it is when it can. Scan it, choose a photo, or choose a PDF, then pick who or what it is for. You check what atHand read before anything is saved.</p>
 
     <h3>Which documents can I scan?</h3>
-    <p>Driver’s licenses, passports, insurance cards, VINs, vaccine records, utility bills, payment cards, and business cards.</p>
+    <p>Driver’s licenses, passports, insurance cards, VINs, vaccine records, utility bills, payment cards, and business cards. atHand also reads QR codes and barcodes, and blood type from a medical record PDF.</p>
+
+    <h3>Can I add a PDF?</h3>
+    <p>Yes. Choose a PDF from Files for any document. atHand reads blood type from a medical record PDF and shows the line it found, so you can check it before saving. Other PDFs are kept on the record without being read.</p>
+
+    <h3>What does atHand do with a QR code?</h3>
+    <p>atHand uses a QR code or barcode only when it can tell what it holds. A Wi-Fi code fills in a home’s network name and password, and a contact code fills in a contact. A web address is kept as a link that opens only after you tap it and confirm the full address. Plain text or a number is kept as a field, and anything else is kept as a photo, with no guess.</p>
 
     <h3>What if a scan reads something wrong?</h3>
     <p>Every scan opens a check screen before anything is saved. atHand marks any field it is unsure of with “Check this.” Correct any field, or tap the photo to retake it.</p>
@@ -99,15 +112,26 @@ const jump = [
     <p>Yes. When you add a record, choose Enter manually.</p>
 
     <h3>Are my scans sent anywhere?</h3>
-    <p>No. Recognition runs on your iPhone, and atHand never sends your scans, photos, or the text read from them. The scanning library does send Google anonymous diagnostics, described in the <a href="/privacy.html">privacy policy</a>.</p>
+    <p>No. Recognition runs on your iPhone, including for PDFs and QR codes, and atHand never sends your scans, photos, PDFs, or the text read from them. The scanning library does send Google anonymous diagnostics, described in the <a href="/privacy.html">privacy policy</a>.</p>
 
     <h2 id="suggestions">Suggestions</h2>
 
     <h3>How do suggestions work?</h3>
-    <p>atHand compares signals such as the time of day and, if you allow them, your calendar and location with your records, on your iPhone. If you allow location, Apple’s geocoding service returns the name of a nearby place. When nothing matches with confidence, atHand shows no suggestion banner.</p>
+    <p>If you allow them, atHand compares upcoming calendar events with a keyword list and works out what kind of place you are near, on your iPhone. If you allow location, Apple’s geocoding service returns the name of a nearby place. When something matches, a banner on Home says your information is ready. When nothing matches with confidence, atHand shows no banner.</p>
 
     <h3>How do I turn suggestions off?</h3>
-    <p>In atHand’s Settings, under Contextual Surfacing, set Context mode to Off.</p>
+    <p>In atHand’s Settings, under Contextual Suggestions, turn off Use suggestions. While it is off, atHand doesn’t read your calendar or location. Expiration reminders still show.</p>
+
+    <h2 id="reminders">Expiration reminders</h2>
+
+    <h3>Which dates does atHand remind me about?</h3>
+    <p>Expiration dates for driver’s licenses, passports, TSA PreCheck and Global Entry, insurance cards, vehicle registrations, and pet vaccines. A reminder shows on Home and on the record 6 months before a passport expires, 60 days before anything else expires, and after the date has passed until you change it.</p>
+
+    <h3>Do reminders need suggestions turned on?</h3>
+    <p>No. Reminders show whether Use suggestions is on or off, and need no permission. atHand doesn’t send notifications; you see reminders when you open the app.</p>
+
+    <h3>How do I dismiss a reminder?</h3>
+    <p>Tap Dismiss reminder on the banner, or dismiss it in the Expiring soon list. It comes back at the next step: 30 days before the date, then on the date. The label on the record stays while the date is near or past.</p>
 
     <h2 id="permissions">Permissions and your data</h2>
 
@@ -124,6 +148,12 @@ const jump = [
 
     <h3>Which devices does atHand support?</h3>
     <p>iPhone only.</p>
+
+    <h3>Where can I see how atHand works again?</h3>
+    <p>In atHand’s Settings, under About, tap How atHand works to see the cards from setup again.</p>
+
+    <h3>Can I contact support from the app?</h3>
+    <p>Yes. In atHand’s Settings, under About, tap Contact support. It opens Mail addressed to <a href="mailto:support@athandapp.com">support@athandapp.com</a>, and nothing is added to your message.</p>
     </div>
   </div>
 </Base>
