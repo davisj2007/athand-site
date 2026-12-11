@@ -1,6 +1,6 @@
 # Phase 06: 1.1-update - Context
 
-Status: Ready
+Status: Ready (wave 2 answers recorded 2026-12-11, decision 20: UA-4, UA-5, UA-6, UA-8, and UA-9 Approved, UF-7 changed, the Wi-Fi pair dropped)
 Date: 2026-12-10
 
 ## Goal
@@ -32,7 +32,7 @@ Home, src/pages/index.astro:
 Features, src/pages/features.astro:
 
 - :24, meta description: still true. No change (decision 9).
-- :29, page top 02-person-top and its alt text: the capture module ("Add a document", Scan, Upload) matches the 1.1 store shot 02-person-masked.png; Jake checked the Personal section of Sam Rivera's record in 1.1 and it matches (decision 14).
+- :29, page top 02-person-top and its alt text: the capture module ("Add a document", Scan, Upload) matches the 1.1 store shot 02-person-masked.png. The alt text is accurate for this 1.0 image. 1.1.0 also shows a blood type row in Personal with the same data (PLAN.md, Facts confirmed at REVISE), so wave 2 (06-07) replaces the image and its alt text (decisions 14 and 20).
 - :63, "Start with Scan to add on the home screen and atHand works out what kind of record the document belongs to. It recognizes licenses, passports, VINs, and contact QR codes, and asks you to choose for anything else."
 - :79, "Suggestions use the time of day, whether it is a weekday or the weekend, the records you opened recently, and, if you allow them, your calendar and location."
 - :81, "It never names a category, such as medical." Needs scoping to the suggestion banner, since reminders name the document. Also "you can turn suggestions off at any time" does not name the switch.
@@ -105,12 +105,13 @@ Also noted, not conflicts for the site:
 11. Screenshots no page uses stay in src/assets/shots/ and out of the build (phase 04.3 decision 14), except 07-paywall-perks (decision 10).
 12. Two waves. Wave 1: every Copy draft, the privacy text, the live cards (decision 6), the store Home pair (decision 14), and removing screenshots that are no longer accurate (07-paywall-perks, and the 1.0 04-check-what-we-read frame on Home row 2). Wave 2: Jake's 1.1 captures (decision 15). 1.1.0 is live on the App Store (released 2026-12-10), so each wave merges to main and publishes, and each must leave the live site whole (README rule 8). Source: Jake, ANSWERS prompt item 1.
 13. 07-paywall-perks is replaced on Home and Pricing by the live Free and One-time purchase card (UP-1 to UP-3). The 07-paywall-perks files (light and dark) and the `perks` crop rule (src/styles/site.css:402-403) are deleted (decision 10). This resolves the Brief conflict above. Source: Jake, ANSWERS prompt item 2 (the recommended default).
-14. Wave 1 screenshots: the app repo's 01-home-suggestion.png (light) and 08-home-dark.png (dark) become the new 01-home pair (src/assets/shots/01-home-light.png and 01-home-dark.png), with the source commit recorded in SUMMARY.md; the 1.0 04-check-what-we-read frame leaves Home row 2 until wave 2 (ScanCard stays); the 1.0 02-person-top stays on the Features page top until wave 2. Jake checked the Personal section of Sam Rivera's record in 1.1 and it matches the 1.0 capture. Source: Jake, ANSWERS prompt item 3 (yes to all three).
-15. Wave 2 places six captures, each as a light and dark pair, as listed under Screenshots: placement: 02-person-top, 04-check-what-we-read, the reminder banner, the Keep something sheet, the Wi-Fi QR Check what we read, and the Medical record PDF Check what we read. Skipped: 03-person-documents, the 05 pair, 06-lock, the Expires soon pill, and How atHand works card 1 (01-home is imported in wave 1, decision 14). Wave 2 alt text is drafted after the captures exist and approved by Jake before wave 2's EXECUTE. Source: Jake, ANSWERS prompt item 4.
+14. Wave 1 screenshots: the app repo's 01-home-suggestion.png (light) and 08-home-dark.png (dark) become the new 01-home pair (src/assets/shots/01-home-light.png and 01-home-dark.png), with the source commit recorded in SUMMARY.md; the 1.0 04-check-what-we-read frame leaves Home row 2 until wave 2 (ScanCard stays); the 1.0 02-person-top stays on the Features page top until wave 2, when 06-07 replaces it and its alt text (corrected 2026-12-11, decision 20: the 1.1.0 capture shows a blood type row in Personal that the 1.0 image lacks; the 1.0 image's alt text is accurate for that image). Source: Jake, ANSWERS prompt item 3 (yes to all three).
+15. Wave 2 places six captures, each as a light and dark pair, as listed under Screenshots: placement: 02-person-top, 04-check-what-we-read, the reminder banner, the Keep something sheet, the Wi-Fi QR Check what we read, and the Medical record PDF Check what we read. Skipped: 03-person-documents, the 05 pair, 06-lock, the Expires soon pill, and How atHand works card 1 (01-home is imported in wave 1, decision 14). Wave 2 alt text is drafted after the captures exist and approved by Jake before wave 2's EXECUTE. Source: Jake, ANSWERS prompt item 4. Amended by decision 20: the Wi-Fi QR pair is dropped.
 16. Home keeps its five rows, with rows 2 and 3 rewritten (UH-2, UH-4). Features gains Codes and PDFs (#codes-and-pdfs) and Reminders (#reminders), and Light and dark becomes Accessibility (#accessibility) for FEAT-01. Source: Jake, ANSWERS prompt item 5 (the recommended default).
 17. Home's comparison gains a sixth row on expiration reminders (UH-7). Source: Jake, ANSWERS prompt item 6 (the recommended default).
 18. The privacy policy's Last updated date (UPP-1) is the day the wave 1 PR merges. EXECUTE sets it; Jake merges the PR the same day. Source: Jake, ANSWERS prompt item 7.
 19. Copy: every Copy draft is Approved as drafted, except two strings Jake edited, recorded above as Approved: UH-2 reads "Tap Keep something to scan a license, passport, or insurance card, choose a photo, or choose a PDF. atHand reads QR codes too, and you check what it read before anything is saved."; UPP-5's last sentence reads "atHand never sends your images, PDFs, or the text and codes read from them." UPO-2 and US-8, which make the same claim in their own words, stay as drafted. Source: Jake, ANSWERS prompt, Copy.
+20. Wave 2 answers (REVISE, 2026-12-11). 06-09 places the 11-check-pdf frame alone in place of UF-15; the 10-check-wifi pair is dropped from wave 2 and UA-7 is not used, because 1.1.0 checks a Wi-Fi code on "Keep this document" (app/add/who.tsx:177-182, app/add/keep.tsx:59-74 at 116fdd4), and the live Wi-Fi copy (UF-11, US-7) stays true. UF-7 changes to the text recorded above, placed by 06-08. UA-4, UA-5, UA-6, UA-8, and UA-9 are Approved as drafted. Decision 14's note on 02-person-top is corrected. Source: Jake, answers on PR #62.
 
 ## Copy drafts
 
@@ -149,7 +150,7 @@ Scanning (#scanning):
 15. UF-4: "Keep something, at the bottom of Home, adds any document. Pick what you want to keep, scan it, choose a photo, or choose a PDF, then pick who or what it is for. Not sure what it is? Choose “Not sure? We’ll check,” and atHand works it out when it can, or asks you." Brief: Home; Global Add. Status: Approved.
 16. UF-5: "Scan a driver’s license, passport, insurance card, VIN, vaccine record, utility bill, payment card, or business card." (unchanged). Brief: Document capture.
 17. UF-6: "atHand reads the barcode on the back of a driver’s license and fills in your name, birth date, address, license number, dates, and more when the card carries them, and keeps photos of the front and back. It reads the machine-readable lines in a passport and suggests matches from the text on other documents. Recognition runs on your iPhone." Brief: Document capture (Tier A, driver’s license; Tier A, passport; Tier B). Status: Approved.
-18. UF-7: "Nothing is saved until you check it on “Check what we read.” atHand marks any field it is unsure of with “Check this,” and you can correct any field or retake the photo before saving." Brief: Document capture. Status: Approved.
+18. UF-7: "Nothing is saved until you check it. On “Check what we read,” atHand marks any field it is unsure of with “Check this,” and you can correct any field or retake the photo before saving." Brief: Document capture; Global Add. Status: Approved (Jake, 2026-12-11; replaces "Nothing is saved until you check it on “Check what we read.” atHand marks any field it is unsure of with “Check this,” and you can correct any field or retake the photo before saving.", which named the wrong screen for a Wi-Fi code and for Something else, decision 20). Placed in wave 2 (06-08).
 19. UF-8: "Anything atHand can’t read can still be kept as a photo or PDF, on a record you pick or in a new custom record." Brief: Global Add ("Something else"); Scan-first creation. Status: Approved.
 
 Codes and PDFs (#codes-and-pdfs, new):
@@ -199,7 +200,17 @@ FEAT-01's gate: the app repo's STATE.md at 116fdd4 records Jake's 1.1.0 (15) dev
 48. UA-2, Features Accessibility pair, light: "Close view of the atHand home screen in Light appearance, with the Flight to Denver banner and Your People." Status: Approved.
 49. UA-3, Features Accessibility pair, dark: "The same view in Dark appearance." (unchanged). Status: Approved.
 
-Wave 2 alt text is drafted once Jake's captures exist and is approved before wave 2's EXECUTE (decision 15).
+Wave 2 alt text is approved before wave 2's EXECUTE (decision 15); Jake approved the block below as drafted on 2026-12-11 (decision 20).
+
+### Alt text (wave 2)
+
+Drafted at REVISE (2026-12-11) from the captures in handoff/screenshots-1.1/ (PLAN.md, Facts confirmed at REVISE: method, source commit 116fdd4, device, and sha256). Each describes only what its crop shows, in the style of UA-1 to UA-3, and serves both the light and the dark image of its frame. Approved as drafted (Jake, 2026-12-11).
+
+- UA-4, Features page top, 02-person-top (`full` crop, rows 172 to 2868; replaces A2): "Sam Rivera’s record in atHand. A Personal section lists full name, relationship, date of birth, and blood type. Below it, a Medical section has Scan and Upload buttons above the blood type and insurance details." Status: Approved (Jake, 2026-12-11).
+- UA-5, Home feature row 2, 04-check-what-we-read (`fields` crop, rows 172 to 2299): "The “Check what we read” screen for a health insurance card. It shows the card photo with a Retake photo link, “Health insurance card for Sam Rivera” with a Change link, and three fields read from the card: Member ID, Group number, and Insurance phone, each marked “Check this.”" Status: Approved (Jake, 2026-12-11).
+- UA-6, Features Scanning stage, 09-keep-something (`keep` crop, rows 240 to 2125): "The “What do you want to keep?” sheet. Below the title are a “Not sure? We’ll check” option and a People group listing Driver’s license, Passport, Health insurance card, and Medical record, each with what atHand reads from it." Status: Approved (Jake, 2026-12-11).
+- UA-8, Features Codes and PDFs stage, 11-check-pdf (`pdf` crop, rows 172 to 2140): "The “Check what we read” screen for a one-page medical record PDF for Sam Rivera. The Blood type field shows O+ selected and marked “Check this,” above the line it was read from, “Blood type: O+” on page 1." Status: Approved (Jake, 2026-12-11).
+- UA-9, Features Reminders stage, 08-reminder (`reminder` crop, rows 394 to 1254; in place of the live card UF-28): "Close view of the atHand home screen. A banner reads “Your passport expires in 45 days.” Below the search field, Sam Rivera’s row under Your People shows Self and an Expires soon label." Status: Approved (Jake, 2026-12-11).
 
 ### Privacy policy (src/pages/privacy.astro, /privacy.html)
 
@@ -272,7 +283,7 @@ From the DISCUSS capture list; Jake confirmed this placement at ANSWERS. "Live" 
 - 06-lock: no page uses it (the lock rows are live). Skip.
 - Reminder banner pair (new): Features Reminders section, a crop of the banner and Sam Rivera's row with the label, beside or in place of the live card UF-28. Wave 2. The app's 10-home-reminder.png is light only, so a matching dark capture is needed; capturing both in one session is simpler.
 - Keep something sheet pair, "What do you want to keep?" (new): Features Scanning section, in place of the live ScanCard there (Home keeps ScanCard). Wave 2.
-- Wi-Fi QR "Check what we read" pair and Medical record PDF "Check what we read" pair (new): Features Codes and PDFs section, side by side like the theme pair, in place of the live card UF-15. Wave 2.
+- Wi-Fi QR "Check what we read" pair and Medical record PDF "Check what we read" pair (new): Features Codes and PDFs section, side by side like the theme pair, in place of the live card UF-15. Wave 2. At REVISE (2026-12-11) the Wi-Fi screen proved not to exist in 1.1.0 (a Wi-Fi code goes to "Keep this document"); The Wi-Fi pair is dropped, and PLAN.md 06-09 places the PDF pair alone (decision 20).
 - Expires soon pill pair (new): skip. The reminder banner pair already shows the label on Sam Rivera's Home row.
 - How atHand works card 1 pair (new): skip. No page has a place for it without a new section.
 
