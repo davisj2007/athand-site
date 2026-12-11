@@ -279,7 +279,7 @@ If an alt text or UF-7 changes later, the session that records it updates the st
   Acceptance: the Codes and PDFs stage holds only the PDF frame, showing Check what we read for "Medical record for Sam Rivera" with Blood type O+ selected, "Check this", the line `Page 1: “Blood type: O+”`, and the note below it, in both themes; the UF-15 strings are gone.
   Verify command: `printf '%s  src/assets/shots/%s.png\n' 03dbe1761546d9b958389d06d316cdbe2fea5bf98caf7243f764197f3693863f 11-check-pdf-light db30a3d6404db764cc48587ad284fbb29c1a0b8e28894a5331131b619813552f 11-check-pdf-dark | shasum -a 256 -c --quiet - && grep -qF '.frame[data-crop="pdf"] .screen { aspect-ratio: 1320 / 1969; }' src/styles/site.css && grep -qF '.frame[data-crop="pdf"] img { object-position: 50% 19.132%; }' src/styles/site.css && ! grep -qF 'Wi-Fi codes fill in a home' src/pages/features.astro && npm run build && npm run check && test -z "$(find dist -name '*.png' ! -name favicon.png ! -name favicon-32.png ! -name apple-touch-icon.png ! -name og-image.png)" && node scripts/check-text.mjs dist/features.html .planning/phases/04-visuals-and-polish/copy/features.txt && for c in codes keep top shots wrap; do node .planning/phases/06-1.1-update/measure.mjs $c || exit 1; done && npm run check:layout && npm run check:a11y`
 
-- [ ] 06-10: The reminder pair on the Features Reminders stage
+- [x] 06-10: The reminder pair on the Features Reminders stage
   Requirements: UPD-04, UPD-05
   Files: src/assets/shots/08-reminder-light.png and -dark.png (new), src/components/PhoneFrame.astro, src/styles/site.css, src/pages/features.astro, .planning/phases/04-visuals-and-polish/copy/features.txt
   Copy entries: UA-9 (UF-28 leaves the page; UH-5 stays on Home)

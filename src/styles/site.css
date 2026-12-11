@@ -409,6 +409,10 @@ footer.site a:hover { text-decoration-thickness: 2px; }
    Blood type field, ending above Update your record). */
 .frame[data-crop="pdf"] .screen { aspect-ratio: 1320 / 1969; }
 .frame[data-crop="pdf"] img { object-position: 50% 19.132%; }
+/* reminder keeps rows 394 to 1254 of 08-reminder (the reminder banner through
+   Sam Rivera’s row and its label, ending above Jordan Rivera). */
+.frame[data-crop="reminder"] .screen { aspect-ratio: 1320 / 861; }
+.frame[data-crop="reminder"] img { object-position: 50% 19.631%; }
 :is(.frame, .pair) figcaption {
   margin-top: var(--space-3);
   text-align: center;
@@ -1258,34 +1262,12 @@ footer.site a:hover { text-decoration-thickness: 2px; }
 .fsec .prose { padding-bottom: 0; }
 .fsec .prose > :last-child { margin-bottom: 0; }
 .stage-stack { flex-direction: column; }
-/* In a column stage the mock card's flex-basis would set its height, so it
-   keeps its natural height and fills the stage width up to its max-width. */
-.stage-stack > .mock {
-  flex: none;
-  width: 100%;
-}
 .stage .lock-glyph { background: var(--surface-card); }
 .mock .record {
   border-top: 0;
   padding-top: 0;
 }
 .mock .glyph { color: var(--text-link); }
-/* Expires soon label (phase 06): the --warning outline and text with a clock
-   icon and the words, so meaning never rests on color. It sits on the .mock
-   card, where --warning meets AA in both themes; never directly on a stage. */
-.mock .expires {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin-top: var(--space-2);
-  padding: 2px var(--space-3) 2px var(--space-2);
-  border: 1px solid var(--warning);
-  border-radius: var(--radius-chip);
-  color: var(--warning);
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.3;
-}
 .fact-list {
   list-style: none;
   margin: 0;

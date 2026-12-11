@@ -7,7 +7,6 @@ import JumpList from "../components/JumpList.astro";
 import PageTop from "../components/PageTop.astro";
 import PhoneFrame from "../components/PhoneFrame.astro";
 import RecordTypes from "../components/RecordTypes.astro";
-import ReminderBanner from "../components/ReminderBanner.astro";
 import SecretPair from "../components/SecretPair.astro";
 import SuggestionBanner from "../components/SuggestionBanner.astro";
 
@@ -112,19 +111,7 @@ const jump = [
           <h2 id="reminders">Reminders before things expire</h2>
           <p class="fsec-intro">Home tells you before a license, passport, or insurance card expires.</p>
         </div>
-        <div class="stage stage-stack">
-          <ReminderBanner />
-          <div class="mock">
-            <div class="record">
-              <span class="badge" aria-hidden="true">P</span>
-              <div>
-                <p class="record-name">Sam Rivera</p>
-                <p class="record-sub">Self</p>
-                <p class="expires"><Icon name="clock" size={20} />Expires soon</p>
-              </div>
-            </div>
-          </div>
-        </div>
+        <div class="stage"><PhoneFrame shot="08-reminder" crop="reminder" alt="Close view of the atHand home screen. A banner reads “Your passport expires in 45 days.” Below the search field, Sam Rivera’s row under Your People shows Self and an Expires soon label." /></div>
       </div>
       <div class="prose">
         <p>atHand keeps expiration dates for driver’s licenses, passports, TSA PreCheck and Global Entry, insurance cards, vehicle registrations, and pet vaccines, read from a scan or entered by hand.</p>

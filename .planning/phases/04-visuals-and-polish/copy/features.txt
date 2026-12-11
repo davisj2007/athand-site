@@ -174,10 +174,11 @@ atHand keeps expiration dates for driver’s licenses, passports, TSA PreCheck a
 A reminder shows on Home 6 months before a passport expires and 60 days before anything else does, and stays after the date has passed until you change it. The record shows an “Expires soon” or “Expired” label beside the date.
 Reminders name the document and whose it is, such as “Your passport expires in 45 days.” Unlike a suggestion banner, they say what they are about.
 Reminders show whether suggestions are on or off, and need no permission. Dismiss one and it comes back at the next step: 30 days before the date, then on the date. atHand doesn’t send notifications, so you see reminders when you open the app.
-Example reminder banner: Your passport expires in 45 days
-Sam Rivera
-Self
-Expires soon
+# UF-28 left the stage in phase 06 wave 2 (06-10); the 08-reminder frame, UA-9. “Expires soon” stays in UF-25.
+!Example reminder banner: Your passport expires in 45 days
+!Sam Rivera
+!Self
+alt: Close view of the atHand home screen. A banner reads “Your passport expires in 45 days.” Below the search field, Sam Rivera’s row under Your People shows Self and an Expires soon label.
 # Accessibility: UF-29 to UF-34 (UF-35 is the Light and Dark captions)
 Accessibility
 Works with VoiceOver and larger text, in light or dark.
