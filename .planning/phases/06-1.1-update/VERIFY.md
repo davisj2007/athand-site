@@ -120,4 +120,4 @@ Run after this PR merges and the Deploy workflow on main finishes green, on http
 
 ## Jake's browser result
 
-(recorded at SHIP)
+PASS (recorded at SHIP, 2026-12-11). Jake ran the browser checklist on https://athandapp.com after the VERIFY PR merged (merge 9af218f, PR #64) and the Deploy workflow on main finished green; all 23 steps pass. Notes: none.

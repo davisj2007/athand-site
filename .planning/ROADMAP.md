@@ -104,11 +104,12 @@ Delivered by davisj2007/athand-site#55, #56, and #57, at Jake's direct request o
 
 Exit: every page that mentions availability points to the live listing, and no coming-soon wording remains.
 
-## 06 1.1-update: Planned
+## 06 1.1-update: Done
 Requirements: UPD-01..09, FEAT-01.
+Delivered by davisj2007/athand-site#58 through #64 (DISCUSS, ANSWERS, PLAN, EXECUTE wave 1, REVISE, EXECUTE wave 2, and VERIFY), all merged to main, plus this SHIP PR. Jake's browser checklist passed on 2026-12-11.
 The site describes atHand 1.1 as Brief v4.27 and the released 1.1.0 define it: Keep something, PDF and QR reading, expiration reminders, and suggestions from calendar and location only. Screenshots are retaken from the 1.1 tree. The privacy policy, privacy overview, and support answers are updated.
 Exit: VERIFY PASS; Jake's live browser check at SHIP.
 
 ## Order
 
-01, 02, 03, 04, 04.2, 04.3, and 05 done. 04.1 folded into 06. 06 next.
+01, 02, 03, 04, 04.2, 04.3, 05, and 06 done. 04.1 folded into 06. No phase is planned next; Jake adds the next one here.

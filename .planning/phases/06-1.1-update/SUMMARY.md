@@ -79,4 +79,7 @@ None in EXECUTE (PLAN added the one-word last lines on Support and the privacy o
 ## Follow-ups
 
 - Merge the wave 1 PR today (2026-12-10), since the policy reads "Last updated: December 10, 2026" (decision 18). If it merges later, ask for a one-line REVISE of the date first.
-- Wave 1 merged (PR #61). Wave 2 is done; next is VERIFY for phase 06, after the wave 2 PR merges.
+- Wave 1 merged (PR #61) on 2026-12-10, so the policy's "Last updated: December 10, 2026" is the date it published (decision 18). Wave 2 merged (PR #63).
+- VERIFY (2026-12-11): result PASS, UPD-01 to UPD-09 and FEAT-01 PASS, no Fix wave, no BACKLOG items. Merged as 9af218f (PR #64) and deployed.
+- SHIP (2026-12-11): VERIFY.md result PASS; Jake's browser checklist on https://athandapp.com: PASS, all 23 steps, after the Deploy workflow on main finished green at 9af218f; no notes. UPD-01 to UPD-09 and FEAT-01 are Done in REQUIREMENTS.md and phase 06 is Done in ROADMAP.md.
+- Next: no phase is planned. Jake adds the next phase to ROADMAP.md, then DISCUSS. Outside this site, the stale app version line at athand-project-brief.md:3 stays in the app repo's BACKLOG.md.

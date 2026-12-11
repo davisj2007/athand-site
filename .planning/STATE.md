@@ -1,17 +1,17 @@
 # State
 
-Current phase: 06 (1.1-update). Current step: VERIFY done (2026-12-11), result PASS, PR open. All waves (06-01 to 06-10) are merged (PRs #61 and #63, REVISE #62).
-Phases 01, 02, 03, 04, 04.2, 04.3, and 05 are Done. Phase 04.1 is folded into 06 (FEAT-01 moved, unchanged).
+Current phase: none planned. Phase 06 (1.1-update) is Done (SHIP 2026-12-11, PR open). Next step: DISCUSS for the next phase, once Jake adds it to ROADMAP.md.
+Phases 01, 02, 03, 04, 04.2, 04.3, 05, and 06 are Done. Phase 04.1 is folded into 06.
 
 ## Next action
 
-1. Jake merges the VERIFY PR (branch verify/06-1.1-update), waits for the Deploy workflow on main to finish green, and runs the browser checklist in .planning/phases/06-1.1-update/VERIFY.md on https://athandapp.com.
-2. SHIP phase 06 with Jake's browser result.
+1. Jake merges the SHIP PR (branch ship/06-1.1-update).
+2. Jake adds the next phase to ROADMAP.md (requirements in REQUIREMENTS.md); then DISCUSS that phase.
 
 ## Waiting on Jake
 
-- Merge the VERIFY PR.
-- The browser checklist in VERIFY.md (23 steps).
+- Merge the SHIP PR.
+- Name the next phase.
 - App repo, outside this site: the stale app version line at athand-project-brief.md:3 (already in the app repo's BACKLOG.md).
 
 ## Blockers
@@ -19,6 +19,10 @@ Phases 01, 02, 03, 04, 04.2, 04.3, and 05 are Done. Phase 04.1 is folded into 06
 None.
 
 ## Last session
+
+SHIP phase 06 (2026-12-11), local session on Jake's Mac, branch ship/06-1.1-update from main 9af218f (VERIFY PR #64 merged). VERIFY.md result PASS; Jake's browser result PASS: all 23 steps of the VERIFY.md checklist pass on https://athandapp.com after the Deploy workflow on main finished green at 9af218f; no notes. Recorded the result in VERIFY.md, finalized SUMMARY.md, marked UPD-01 to UPD-09 and FEAT-01 Done in REQUIREMENTS.md and phase 06 Done in ROADMAP.md. Planning files only; no site file changed; no BACKLOG items.
+
+## Previous session
 
 VERIFY phase 06 (2026-12-11), local session on Jake's Mac, branch verify/06-1.1-update from main 4f736fb (wave 2 PR #63 merged). App repo origin/main still 116fdd4; brief and _ds unchanged. Ran npm ci, build, check, tokens:check (116fdd4), check:external, check:links (61), check:content (404), check:layout, and check:a11y: all pass. Ran every PLAN static check as written under bash (phase 04's S1 to S5, S7, S11 to S13, S15, S18, S19, the 04-19, 04-21 with OG-3, 04-22, 04-23, and 04-24 verifies; phase 06's S6″, S8′, S9′, S10′, S14″, S14‴, S20, S26′, S33 to S42): all exit 0. Read the six changed pages' ARIA snapshots against the Copy drafts for order and heading level, and viewed Features and Home screenshots at 390 and 1280 in both themes. UPD-01 to UPD-09 and FEAT-01 PASS; no Fix wave. VERIFY.md written with a 23-step browser checklist. No site file changed; no BACKLOG items.
 
