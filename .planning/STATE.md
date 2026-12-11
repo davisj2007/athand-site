@@ -1,28 +1,27 @@
 # State
 
-Current phase: 06 (1.1-update). Current step: REVISE for wave 2 done (2026-12-11); PLAN.md Draft (revised), with 06-07 to 06-10 complete and dry-run. Wave 1 (06-01 to 06-06) is merged (PR #61). Wave 2's EXECUTE waits on Jake (below).
+Current phase: 06 (1.1-update). Current step: REVISE for wave 2 done (2026-12-11), with Jake's answers applied on the same PR (#62); PLAN.md Approved for wave 2 once PR #62 merges. Wave 1 (06-01 to 06-06) is merged (PR #61).
 Phases 01, 02, 03, 04, 04.2, 04.3, and 05 are Done. Phase 04.1 is folded into 06 (FEAT-01 moved, unchanged).
 
 ## Next action
 
-1. Jake merges the REVISE PR (branch revise/06-wave2-captures).
-2. Jake answers the three items under Waiting on Jake (an ANSWERS or REVISE records any change, including edits to the alt text in CONTEXT.md, PLAN.md's tasks, and measure.mjs together).
-3. EXECUTE phase 06 wave 2 (06-07 to 06-10), locally on Jake's Mac, where handoff/screenshots-1.1/ holds the captures, once Jake approves the revised plan and the alt text.
+1. Jake merges the REVISE PR #62 (branch revise/06-wave2-captures).
+2. EXECUTE phase 06 wave 2 (06-07 to 06-10), locally on Jake's Mac, where handoff/screenshots-1.1/ holds the captures.
 
 ## Waiting on Jake
 
-- Approve or edit the wave 2 alt text UA-4, UA-5, UA-6, UA-8, and UA-9 (CONTEXT.md, Copy drafts, Alt text (wave 2); decision 15).
-- 06-09, the Codes and PDFs stage: 1.1.0 has no "Check what we read" screen for a Wi-Fi code, so the 10-check-wifi pair cannot be captured (Blockers). Choose (a) the PDF frame alone in place of UF-15 (as written, recommended), (b) the PDF frame with the "Keep this document" Wi-Fi candidate pair (handoff/screenshots-1.1/10-keep-wifi-candidate-*.png; needs a drafted UA-7 and a measured crop at another REVISE), or (c) keep the live UF-15 card and drop 06-09.
-- UF-7 (approved, live on Features): "Nothing is saved until you check it on “Check what we read.”" In 1.1.0 a Wi-Fi code read through "Not sure? We’ll check", and "Something else", are checked on "Keep this document" instead (app/add/who.tsx:177-182 at 116fdd4). Nothing is saved before that check, but the screen named differs on those routes. Not changed; Jake decides whether it stays or gets a wording change through DISCUSS or ANSWERS.
+- Merge PR #62.
 - App repo, outside this site: the stale app version line at athand-project-brief.md:3 (already in the app repo's BACKLOG.md).
 
 ## Blockers
 
-- 10-check-wifi (wave 2 capture): cannot be reached in 1.1.0. After Keep something, "Not sure? We’ll check", Choose a photo, and the sample Wi-Fi QR image, atHand reads "Wi-Fi network", asks "Which home is this for?", and goes to "Keep this document" (Found on it: Wi-Fi network Maple Street, Wi-Fi password masked), never "Check what we read"; a Wi-Fi code has no reader (app/add/who.tsx:177-182 at 116fdd4). No app code was changed. The other five pairs were captured. Resolved by Jake's 06-09 choice (Waiting on Jake).
+None. The 10-check-wifi capture (1.1.0 checks a Wi-Fi code on "Keep this document", not "Check what we read") is resolved: Jake dropped the pair from wave 2 (CONTEXT.md decision 20).
 
 ## Last session
 
 REVISE phase 06 for wave 2 (2026-12-11), local session on branch revise/06-wave2-captures from main cda53e3 (wave 1 EXECUTE PR #61 merged). With Jake's approval of the method in the prompt, captured the wave 2 screenshots in the iOS Simulator: a read-only `git archive` export of the app repo at 116fdd4 in the session scratchpad (no worktree, branch, or file in ~/dev/athandapp), Release build for x86_64 under Rosetta with arm64 excluded, the scratch-only build fixes and lib/entitlement.ts unlock patch, on the iPhone 17 Pro Max simulator, iOS 26.4, with the sample household already there, 9:41 status bar, light and dark, 1320 by 2868. Five pairs in handoff/screenshots-1.1/ (02-person-top, 04-check-what-we-read, 08-reminder, 09-keep-something, 11-check-pdf), each viewed: no price, paywall, lock badge, "Locked" row, debug overlay, or real data. 10-check-wifi blocked (1.1.0 sends a Wi-Fi code to "Keep this document"); that screen kept as a labeled candidate. Restored the simulator (Sam's date of birth cleared again, passport back to January 23, 2027 as found, sample PDF removed from Files, status bar cleared); the Wi-Fi QR image stays in the device's Photos, and the scratch build of 1.1.0 stays installed over the earlier capture build; the scratch copy, build, and sample files were deleted. PLAN.md (Draft, revised): Facts confirmed at REVISE (method, source commit, device, sha256 of every capture, measured crops `fields` 172 to 2299, `keep` 240 to 2125, `pdf` 172 to 2140, `reminder` 394 to 1254), 06-07 to 06-10 written in full (06-10 puts the reminder pair in place of UF-28 so every Features stage holds one visual; 06-09 as the PDF frame alone pending Jake's choice), S14‴, S33 with the new checks, S42 (capture hashes), Superseded checks, Files in scope, Risks, and the self-check re-run (pass). measure.mjs: rows, features, label (Home's reminder banner only), and shots describe the wave 2 end state; new top, keep, codes, and reminder checks; shot names match two digits. Dry-ran all four tasks on a temporary tree: every verify and check passed; the site files were restored. CONTEXT.md: wave 2 alt text UA-4, UA-5, UA-6, UA-8, UA-9 (Draft; UA-7 reserved), status Needs answers. Findings reported, no copy changed: UF-7 names "Check what we read" for routes that use "Keep this document", and the live 1.0 02-person-top lacks the blood type row 1.1.0 shows. Planning files only; no site code changed.
+
+Same day, Jake's answers on PR #62 (CONTEXT.md decision 20), applied on the same branch: 06-09 places the PDF frame alone in place of UF-15; the 10-check-wifi pair is dropped and UA-7 removed, with PLAN.md recording that 1.1.0 checks a Wi-Fi code on "Keep this document" (app/add/who.tsx:177-182, app/add/keep.tsx:59-74 at 116fdd4), so UF-11 and US-7 stay true; the 10-keep-wifi-candidate files were deleted from handoff/screenshots-1.1/. UF-7 changed to "Nothing is saved until you check it. On “Check what we read,” atHand marks any field it is unsure of with “Check this,” and you can correct any field or retake the photo before saving." (Approved; brief, Document capture; Global Add), placed by a new 06-08 step 6 with its features.txt lines; measure.mjs's PROSE.scanning updated; the step was dry-run (build, check, check-text) and the site files restored. UA-4, UA-5, UA-6, UA-8, and UA-9 Approved as drafted. Decision 14's note on 02-person-top corrected. CONTEXT.md status Ready; PLAN.md Approved for wave 2 on merge, per Jake.
 
 ## Previous session
 

@@ -149,7 +149,7 @@ const PROSE = {
     "Keep something, at the bottom of Home, adds any document. Pick what you want to keep, scan it, choose a photo, or choose a PDF, then pick who or what it is for. Not sure what it is? Choose “Not sure? We’ll check,” and atHand works it out when it can, or asks you.",
     "Scan a driver’s license, passport, insurance card, VIN, vaccine record, utility bill, payment card, or business card.",
     "atHand reads the barcode on the back of a driver’s license and fills in your name, birth date, address, license number, dates, and more when the card carries them, and keeps photos of the front and back. It reads the machine-readable lines in a passport and suggests matches from the text on other documents. Recognition runs on your iPhone.",
-    "Nothing is saved until you check it on “Check what we read.” atHand marks any field it is unsure of with “Check this,” and you can correct any field or retake the photo before saving.",
+    "Nothing is saved until you check it. On “Check what we read,” atHand marks any field it is unsure of with “Check this,” and you can correct any field or retake the photo before saving.",
     "Anything atHand can’t read can still be kept as a photo or PDF, on a record you pick or in a new custom record.",
   ],
   // UF-11 to UF-14
@@ -211,8 +211,8 @@ const CROPS = {
   pdf: ["1320 / 1969", "50% 19.132%"], // rows 172 to 2140 of 11-check-pdf
   reminder: ["1320 / 861", "50% 19.631%"], // rows 394 to 1254 of 08-reminder
 };
-// Shots on the site after wave 2 (decision 15; 10-check-wifi has no capture,
-// STATE.md Blockers).
+// Shots on the site after wave 2 (decision 15; the 10-check-wifi pair is
+// dropped, CONTEXT.md decision 20).
 const SHOTS = ["01-home", "02-person-top", "04-check-what-we-read", "08-reminder", "09-keep-something", "11-check-pdf"];
 const PAGES = ["index.html", "features.html", "pricing.html", "privacy-overview.html", "privacy.html", "support.html", "404.html"];
 
