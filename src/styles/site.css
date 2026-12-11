@@ -1249,6 +1249,12 @@ footer.site a:hover { text-decoration-thickness: 2px; }
 .fsec .prose { padding-bottom: 0; }
 .fsec .prose > :last-child { margin-bottom: 0; }
 .stage-stack { flex-direction: column; }
+/* In a column stage the mock card's flex-basis would set its height, so it
+   keeps its natural height and fills the stage width up to its max-width. */
+.stage-stack > .mock {
+  flex: none;
+  width: 100%;
+}
 .stage .lock-glyph { background: var(--surface-card); }
 .mock .record {
   border-top: 0;
