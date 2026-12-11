@@ -120,7 +120,7 @@ Copy, privacy, live cards, the 1.1 Home pair, and the removal of the 1.0 frame a
   Acceptance: check-text passes on all five pages with no page source changed; an `alt:` fixture fails on a page with no empty-alt image and a fixture whose only alt line names another alt still rejects the badge; S2 passes.
   Verify command: `npm run build && for p in index features pricing privacy-overview support; do node scripts/check-text.mjs dist/$p.html .planning/phases/04-visuals-and-polish/copy/$p.txt || exit 1; done && T=$(mktemp) && printf 'alt:\n' > $T && ! node scripts/check-text.mjs dist/404.html $T && printf 'alt: X\n' > $T && ! node scripts/check-text.mjs dist/features.html $T && rm $T && ! grep -rnE "[A-Za-z]'[A-Za-z]" src/pages src/components && git diff --quiet 211b1d5 -- src/pages src/layouts src/styles && test "$(git diff -U0 211b1d5 -- src/components/AppStoreBadge.astro | grep -cE '^[-+][^-+]')" = 2 && npm run check`
 
-- [ ] 06-02: The 1.1 Home pair and its crops
+- [x] 06-02: The 1.1 Home pair and its crops
   Requirements: UPD-05, FEAT-01
   Files: src/assets/shots/01-home-light.png, src/assets/shots/01-home-dark.png, src/styles/site.css, src/pages/index.astro, src/pages/features.astro, .planning/phases/04-visuals-and-polish/copy/index.txt, features.txt
   Copy entries: UA-1, UA-2 (UA-3 unchanged)

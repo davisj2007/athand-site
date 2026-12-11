@@ -388,8 +388,10 @@ footer.site a:hover { text-decoration-thickness: 2px; }
   object-fit: cover;
   object-position: 50% 100%;
 }
-.frame[data-crop="suggest"] .screen { aspect-ratio: 1320 / 1388; }
-.frame[data-crop="suggest"] img { object-position: 50% 11.62%; }
+/* suggest keeps rows 172 to 1595 of the 1.1 01-home pair (through Your People,
+   ending in the gap above Your Vehicles). */
+.frame[data-crop="suggest"] .screen { aspect-ratio: 1320 / 1424; }
+.frame[data-crop="suggest"] img { object-position: 50% 11.911%; }
 .frame[data-crop="record"] .screen { aspect-ratio: 1320 / 1348; }
 .frame[data-crop="record"] img { object-position: 50% 11.32%; }
 /* fields keeps rows 172 to 1595 of 04-check-what-we-read (Save left out);

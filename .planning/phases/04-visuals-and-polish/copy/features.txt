@@ -129,7 +129,7 @@ Light
 Dark
 # Alt text: A2 page top; F-A1 and F-A2 the Light and dark frames (phase 04.3)
 alt: Sam Rivera’s record in atHand. A Personal section lists full name, relationship, and date of birth, followed by Medical and Documents sections, each with Scan and Upload buttons.
-alt: Close view of the atHand home screen in Light appearance, with the Flight to Denver banner and the Suggested for you list.
+alt: Close view of the atHand home screen in Light appearance, with the Flight to Denver banner and Your People.
 alt: The same view in Dark appearance.
 # Phase 05 (App Store badge, PRs #55 to #57): the badge link, and its two decorative images (empty alt)
 href: https://apps.apple.com/app/apple-store/id6817842698?pt=129145504&ct=site&mt=8
