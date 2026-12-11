@@ -1,16 +1,17 @@
 # State
 
-Current phase: 06 (1.1-update). Current step: EXECUTE wave 2 done (2026-12-11), PR open. All waves (06-01 to 06-10) are checked. Wave 1 is merged (PR #61).
+Current phase: 06 (1.1-update). Current step: VERIFY done (2026-12-11), result PASS, PR open. All waves (06-01 to 06-10) are merged (PRs #61 and #63, REVISE #62).
 Phases 01, 02, 03, 04, 04.2, 04.3, and 05 are Done. Phase 04.1 is folded into 06 (FEAT-01 moved, unchanged).
 
 ## Next action
 
-1. Jake merges the wave 2 EXECUTE PR (branch execute/06-1.1-update-wave2).
-2. VERIFY phase 06.
+1. Jake merges the VERIFY PR (branch verify/06-1.1-update), waits for the Deploy workflow on main to finish green, and runs the browser checklist in .planning/phases/06-1.1-update/VERIFY.md on https://athandapp.com.
+2. SHIP phase 06 with Jake's browser result.
 
 ## Waiting on Jake
 
-- Merge the wave 2 EXECUTE PR.
+- Merge the VERIFY PR.
+- The browser checklist in VERIFY.md (23 steps).
 - App repo, outside this site: the stale app version line at athand-project-brief.md:3 (already in the app repo's BACKLOG.md).
 
 ## Blockers
@@ -18,6 +19,10 @@ Phases 01, 02, 03, 04, 04.2, 04.3, and 05 are Done. Phase 04.1 is folded into 06
 None.
 
 ## Last session
+
+VERIFY phase 06 (2026-12-11), local session on Jake's Mac, branch verify/06-1.1-update from main 4f736fb (wave 2 PR #63 merged). App repo origin/main still 116fdd4; brief and _ds unchanged. Ran npm ci, build, check, tokens:check (116fdd4), check:external, check:links (61), check:content (404), check:layout, and check:a11y: all pass. Ran every PLAN static check as written under bash (phase 04's S1 to S5, S7, S11 to S13, S15, S18, S19, the 04-19, 04-21 with OG-3, 04-22, 04-23, and 04-24 verifies; phase 06's S6″, S8′, S9′, S10′, S14″, S14‴, S20, S26′, S33 to S42): all exit 0. Read the six changed pages' ARIA snapshots against the Copy drafts for order and heading level, and viewed Features and Home screenshots at 390 and 1280 in both themes. UPD-01 to UPD-09 and FEAT-01 PASS; no Fix wave. VERIFY.md written with a 23-step browser checklist. No site file changed; no BACKLOG items.
+
+## Previous session
 
 EXECUTE phase 06 wave 2 (2026-12-11), local session on Jake's Mac, branch execute/06-1.1-update-wave2 from main bbf9cb5 (REVISE PR #62 merged). PLAN.md set Approved 2026-12-11 (Jake approved the plan, including the wave 2 REVISE, in the prompt). Completed 06-07 to 06-10, one commit each: the 1.1 02-person-top and 04-check-what-we-read retakes (UA-4 on the Features page top; the 04 frame back in Home row 2 with UA-5 and the `fields` crop at rows 172 to 2299; the glob exclusion removed); the 09-keep-something sheet on the Features Scanning stage (`keep`, UA-6) with UF-7 as Jake changed it; the 11-check-pdf frame alone on the Codes and PDFs stage (`pdf`, UA-8) in place of UF-15; the 08-reminder frame on the Reminders stage (`reminder`, UA-9) in place of the live banner and UF-28 card, with the `.stage-stack > .mock` and `.mock .expires` rules deleted. Every PNG matches its REVISE sha256 (S42). Every task's verify passed, with build, check, tokens:check (116fdd4), check:external, check:layout, and check:a11y; at the end check:links (61), check:content, check-text on all six fixtures, and S2, S6″, S8′, S9′, S10′, S14‴, S20, S26′, S33, S34, S36, S37, S39, S40, and S42 pass. Browser check in SUMMARY.md. No deviations beyond PLAN.md's Approved status riding in the 06-07 commit; no BACKLOG items; measure.mjs and CONTEXT.md unchanged.
 
