@@ -159,7 +159,7 @@ Copy, privacy, live cards, the 1.1 Home pair, and the removal of the 1.0 frame a
   Acceptance: Home rows and comparison match measure rows and compare in both themes and at 400% zoom; Home loads only 01-home; the 04 pair is in no page and not in dist; "time of day" appears in no Home string or component.
   Verify command: `! grep -rniF 'time of day' src/pages/index.astro src/components && grep -qF '"!../assets/shots/04-check-what-we-read-*.png"' src/components/PhoneFrame.astro && npm run build && npm run check && test -z "$(find dist -name '*04-check-what-we-read*')" && node scripts/check-text.mjs dist/index.html .planning/phases/04-visuals-and-polish/copy/index.txt && node scripts/check-text.mjs dist/features.html .planning/phases/04-visuals-and-polish/copy/features.txt && for c in hero rows compare; do node .planning/phases/06-1.1-update/measure.mjs $c || exit 1; done && npm run check:layout && npm run check:a11y`
 
-- [ ] 06-05: The Features page for 1.1 and FEAT-01
+- [x] 06-05: The Features page for 1.1 and FEAT-01
   Requirements: UPD-01, UPD-02, UPD-03, UPD-04, FEAT-01
   Files: src/pages/features.astro, src/styles/site.css, .planning/phases/04-visuals-and-polish/copy/features.txt
   Copy entries: UF-1 to UF-35, UA-2, UA-3 (UF-2, UF-5, UF-16, UF-17, UF-19, and UF-35 unchanged)
