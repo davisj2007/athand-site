@@ -75,21 +75,7 @@ const jump = [
           <h2 id="codes-and-pdfs">QR codes, barcodes, and PDFs</h2>
           <p class="fsec-intro">atHand reads codes and PDFs on your iPhone, and you check what it found.</p>
         </div>
-        <div class="stage">
-          <div class="mock">
-            <div class="record">
-              <span class="glyph" aria-hidden="true"><Icon name="scan" /></span>
-              <div>
-                <p class="record-name">Read on your iPhone</p>
-              </div>
-            </div>
-            <ul class="fact-list">
-              <li><Icon name="check" size={20} />Wi-Fi codes fill in a home</li>
-              <li><Icon name="check" size={20} />Contact codes fill in a contact</li>
-              <li><Icon name="check" size={20} />Links open only after you confirm</li>
-            </ul>
-          </div>
-        </div>
+        <div class="stage"><PhoneFrame shot="11-check-pdf" crop="pdf" alt="The “Check what we read” screen for a one-page medical record PDF for Sam Rivera. The Blood type field shows O+ selected and marked “Check this,” above the line it was read from, “Blood type: O+” on page 1." /></div>
       </div>
       <div class="prose">
         <p>When a document carries a QR code or barcode, atHand uses it only when it can tell what it holds. A Wi-Fi code fills in a home’s network name and password, and a contact code fills in a contact. Plain text or a number is kept as a field, and anything else is kept as a photo, with no guess.</p>

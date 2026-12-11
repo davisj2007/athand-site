@@ -405,6 +405,10 @@ footer.site a:hover { text-decoration-thickness: 2px; }
    through the People group, ending above Vehicles). */
 .frame[data-crop="keep"] .screen { aspect-ratio: 1320 / 1886; }
 .frame[data-crop="keep"] img { object-position: 50% 24.44%; }
+/* pdf keeps rows 172 to 2140 of 11-check-pdf (through the note under the
+   Blood type field, ending above Update your record). */
+.frame[data-crop="pdf"] .screen { aspect-ratio: 1320 / 1969; }
+.frame[data-crop="pdf"] img { object-position: 50% 19.132%; }
 :is(.frame, .pair) figcaption {
   margin-top: var(--space-3);
   text-align: center;
