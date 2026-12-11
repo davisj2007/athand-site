@@ -24,8 +24,8 @@ Stored on your iPhone
 Face ID or passcode lock
 One-time purchase, no subscription
 !Locked with Face ID
-# HM4 (C1; also HM24)
-Coming soon to the App Store for iPhone.
+# HM4 (C1; also HM24): C1 left the site in phase 05 (App Store badge, PRs #55 to #57)
+!Coming soon to the App Store for iPhone.
 # HM5
 For the moments you need it
 # HM6
@@ -169,3 +169,7 @@ Free to download. Your own record is free.
 alt: The atHand home screen. A banner reads “Flight to Denver, your recommended info is ready.” Below it are a search field, three suggested records, Your People with Sam Rivera, and Your Vehicles with a 2020 Honda Civic.
 alt: The “Check what we read” screen after scanning an insurance card. It shows the card photo with a Retake photo link and three fields read from it: Member ID, Group number, and Insurance phone.
 alt: The atHand unlock screen, headed “Unlock everything atHand knows.” Its list reads: add your household, vehicles, pets, homes, and more; scan documents for every record, not just yours; your information stays on this device; one purchase, no subscription, no ads, no account.
+# Phase 05 (App Store badge, PRs #55 to #57): the badge link, and its two decorative images (empty alt)
+href: https://apps.apple.com/app/apple-store/id6817842698?pt=129145504&ct=site&mt=8
+Get atHand on the App Store for iPhone.
+alt:

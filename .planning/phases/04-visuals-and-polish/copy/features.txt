@@ -7,8 +7,8 @@ description: What atHand does on iPhone: records for your household, document sc
 Features
 # FE4
 atHand stores the details you look up all the time and brings up the right record when it can help.
-# C1
-Coming soon to the App Store for iPhone.
+# C1: left the site in phase 05 (App Store badge, PRs #55 to #57)
+!Coming soon to the App Store for iPhone.
 # FE5
 Records for everything you look after
 # FE6
@@ -131,3 +131,6 @@ Dark
 alt: Sam Rivera’s record in atHand. A Personal section lists full name, relationship, and date of birth, followed by Medical and Documents sections, each with Scan and Upload buttons.
 alt: Close view of the atHand home screen in Light appearance, with the Flight to Denver banner and the Suggested for you list.
 alt: The same view in Dark appearance.
+# Phase 05 (App Store badge, PRs #55 to #57): the badge link, and its two decorative images (empty alt)
+href: https://apps.apple.com/app/apple-store/id6817842698?pt=129145504&ct=site&mt=8
+alt:

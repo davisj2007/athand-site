@@ -1,6 +1,6 @@
 # Phase 06: 1.1-update - Plan
 
-Status: Draft
+Status: Approved (Jake, 2026-12-10)
 
 ## Goal
 
@@ -108,7 +108,7 @@ Each EXECUTE PR that places copy lists, under "Claims and citations", every Copy
 
 Copy, privacy, live cards, the 1.1 Home pair, and the removal of the 1.0 frame and the paywall image (decisions 3 and 12). Run the tasks in order: each edits fixtures the next one extends. Wave 1 merges as one PR.
 
-- [ ] 06-01: Restore the checks the launch work left failing
+- [x] 06-01: Restore the checks the launch work left failing
   Requirements: UPD-05, UPD-08 (fixture baseline for every later task)
   Files: scripts/check-text.mjs, src/components/AppStoreBadge.astro, .planning/phases/04-visuals-and-polish/copy/index.txt, features.txt, pricing.txt, support.txt
   Copy entries: none (records the live phase 05 strings)

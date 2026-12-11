@@ -47,7 +47,8 @@ Purchases
 # S21
 How much does atHand cost?
 # S22
-atHand is a free download. The unlock is a one-time purchase, and the App Store shows its price in your local currency before you buy. See Pricing for what is free and what the unlock adds.
+atHand is a free download on the App Store. The unlock is a one-time purchase, and the App Store shows its price in your local currency before you buy. See Pricing for what is free and what the unlock adds.
+href: https://apps.apple.com/app/apple-store/id6817842698?pt=129145504&ct=site&mt=8
 href: /pricing.html
 # S23
 How do I restore my purchase?

@@ -6,8 +6,8 @@ description: atHand is a free download. A one-time purchase unlocks every record
 Pricing
 # P4
 atHand is a free download. A one-time purchase unlocks full use. There is no subscription, no ads, and no account.
-# C1
-Coming soon to the App Store for iPhone.
+# C1: left the site in phase 05 (App Store badge, PRs #55 to #57)
+!Coming soon to the App Store for iPhone.
 # P5
 Free
 # P6
@@ -51,3 +51,6 @@ Your own record is free
 One purchase unlocks everything else
 # Alt text: A8 (PP1)
 alt: The atHand unlock screen, headed “Unlock everything atHand knows.” Its list reads: add your household, vehicles, pets, homes, and more; scan documents for every record, not just yours; your information stays on this device; one purchase, no subscription, no ads, no account.
+# Phase 05 (App Store badge, PRs #55 to #57): the badge link, and its two decorative images (empty alt)
+href: https://apps.apple.com/app/apple-store/id6817842698?pt=129145504&ct=site&mt=8
+alt:
