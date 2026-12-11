@@ -7,8 +7,6 @@ import JumpList from "../components/JumpList.astro";
 import PageTop from "../components/PageTop.astro";
 import PhoneFrame from "../components/PhoneFrame.astro";
 import RecordTypes from "../components/RecordTypes.astro";
-import ReminderBanner from "../components/ReminderBanner.astro";
-import ScanCard from "../components/ScanCard.astro";
 import SecretPair from "../components/SecretPair.astro";
 import SuggestionBanner from "../components/SuggestionBanner.astro";
 
@@ -29,7 +27,7 @@ const jump = [
     <p class="lede">atHand stores the details you look up all the time and brings up the right record when it can help.</p>
     <AppStoreBadge />
     <JumpList label="On this page" links={jump} />
-    <div class="stage" slot="visual"><PhoneFrame shot="02-person-top" crop="full" alt="Sam Rivera’s record in atHand. A Personal section lists full name, relationship, and date of birth, followed by Medical and Documents sections, each with Scan and Upload buttons." /></div>
+    <div class="stage" slot="visual"><PhoneFrame shot="02-person-top" crop="full" alt="Sam Rivera’s record in atHand. A Personal section lists full name, relationship, date of birth, and blood type. Below it, a Medical section has Scan and Upload buttons above the blood type and insurance details." /></div>
   </PageTop>
 
   <section class="fsec" aria-labelledby="records">
@@ -57,13 +55,13 @@ const jump = [
           <h2 id="scanning">Scan instead of typing</h2>
           <p class="fsec-intro">Tap Keep something, and check what atHand read before it’s saved.</p>
         </div>
-        <div class="stage"><ScanCard /></div>
+        <div class="stage"><PhoneFrame shot="09-keep-something" crop="keep" alt="The “What do you want to keep?” sheet. Below the title are a “Not sure? We’ll check” option and a People group listing Driver’s license, Passport, Health insurance card, and Medical record, each with what atHand reads from it." /></div>
       </div>
       <div class="prose">
         <p>Keep something, at the bottom of Home, adds any document. Pick what you want to keep, scan it, choose a photo, or choose a PDF, then pick who or what it is for. Not sure what it is? Choose “Not sure? We’ll check,” and atHand works it out when it can, or asks you.</p>
         <p>Scan a driver’s license, passport, insurance card, VIN, vaccine record, utility bill, payment card, or business card.</p>
         <p>atHand reads the barcode on the back of a driver’s license and fills in your name, birth date, address, license number, dates, and more when the card carries them, and keeps photos of the front and back. It reads the machine-readable lines in a passport and suggests matches from the text on other documents. Recognition runs on your iPhone.</p>
-        <p>Nothing is saved until you check it on “Check what we read.” atHand marks any field it is unsure of with “Check this,” and you can correct any field or retake the photo before saving.</p>
+        <p>Nothing is saved until you check it. On “Check what we read,” atHand marks any field it is unsure of with “Check this,” and you can correct any field or retake the photo before saving.</p>
         <p>Anything atHand can’t read can still be kept as a photo or PDF, on a record you pick or in a new custom record.</p>
       </div>
     </div>
@@ -76,21 +74,7 @@ const jump = [
           <h2 id="codes-and-pdfs">QR codes, barcodes, and PDFs</h2>
           <p class="fsec-intro">atHand reads codes and PDFs on your iPhone, and you check what it found.</p>
         </div>
-        <div class="stage">
-          <div class="mock">
-            <div class="record">
-              <span class="glyph" aria-hidden="true"><Icon name="scan" /></span>
-              <div>
-                <p class="record-name">Read on your iPhone</p>
-              </div>
-            </div>
-            <ul class="fact-list">
-              <li><Icon name="check" size={20} />Wi-Fi codes fill in a home</li>
-              <li><Icon name="check" size={20} />Contact codes fill in a contact</li>
-              <li><Icon name="check" size={20} />Links open only after you confirm</li>
-            </ul>
-          </div>
-        </div>
+        <div class="stage"><PhoneFrame shot="11-check-pdf" crop="pdf" alt="The “Check what we read” screen for a one-page medical record PDF for Sam Rivera. The Blood type field shows O+ selected and marked “Check this,” above the line it was read from, “Blood type: O+” on page 1." /></div>
       </div>
       <div class="prose">
         <p>When a document carries a QR code or barcode, atHand uses it only when it can tell what it holds. A Wi-Fi code fills in a home’s network name and password, and a contact code fills in a contact. Plain text or a number is kept as a field, and anything else is kept as a photo, with no guess.</p>
@@ -127,19 +111,7 @@ const jump = [
           <h2 id="reminders">Reminders before things expire</h2>
           <p class="fsec-intro">Home tells you before a license, passport, or insurance card expires.</p>
         </div>
-        <div class="stage stage-stack">
-          <ReminderBanner />
-          <div class="mock">
-            <div class="record">
-              <span class="badge" aria-hidden="true">P</span>
-              <div>
-                <p class="record-name">Sam Rivera</p>
-                <p class="record-sub">Self</p>
-                <p class="expires"><Icon name="clock" size={20} />Expires soon</p>
-              </div>
-            </div>
-          </div>
-        </div>
+        <div class="stage"><PhoneFrame shot="08-reminder" crop="reminder" alt="Close view of the atHand home screen. A banner reads “Your passport expires in 45 days.” Below the search field, Sam Rivera’s row under Your People shows Self and an Expires soon label." /></div>
       </div>
       <div class="prose">
         <p>atHand keeps expiration dates for driver’s licenses, passports, TSA PreCheck and Global Entry, insurance cards, vehicle registrations, and pet vaccines, read from a scan or entered by hand.</p>

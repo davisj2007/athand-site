@@ -1,6 +1,6 @@
 # Phase 06: 1.1-update - Plan
 
-Status: Approved for wave 2 (Jake, 2026-12-11, answers on PR #62; in force when PR #62 merges). Wave 1 executed under Jake's approval of 2026-12-10.
+Status: Approved 2026-12-11 (Jake approved the plan, including the REVISE for wave 2, PR #62, in the wave 2 EXECUTE prompt). Wave 1 executed under Jake's approval of 2026-12-10.
 
 ## Goal
 
@@ -238,7 +238,7 @@ The 1.1 captures (decision 15), taken at REVISE on 2026-12-11 (Facts confirmed a
 
 If an alt text or UF-7 changes later, the session that records it updates the string in CONTEXT.md, in the task below, and in measure.mjs (TOP_ALT, FIELDS_ALT, KEEP_ALT, PDF_ALT, REMINDER_ALT, or PROSE.scanning) together.
 
-- [ ] 06-07: The 02-person-top and 04-check-what-we-read retakes
+- [x] 06-07: The 02-person-top and 04-check-what-we-read retakes
   Requirements: UPD-05
   Files: src/assets/shots/02-person-top-light.png, 02-person-top-dark.png, 04-check-what-we-read-light.png, 04-check-what-we-read-dark.png (replaced), src/components/PhoneFrame.astro, src/styles/site.css, src/pages/index.astro, src/pages/features.astro, .planning/phases/04-visuals-and-polish/copy/index.txt, features.txt
   Copy entries: UA-4, UA-5
@@ -251,7 +251,7 @@ If an alt text or UF-7 changes later, the session that records it updates the st
   Acceptance: the four PNGs are the REVISE captures; the Features page top shows the 1.1 record (blood type in Personal) with UA-4 in both themes; from the breakpoint, Home row 2 shows the ScanCard and the 1.1 Check what we read frame from Cancel through the What we read card, with the destination row and three "Check this" marks, with UA-5; below the breakpoint the frame is hidden and not loaded; the 04 pair ships as WebP only.
   Verify command: `printf '%s  src/assets/shots/%s.png\n' 1d9609310ed03415d93412ec635f92014d9685a4e1991eb4796c5f1ce2486170 02-person-top-light 80ffe0b7a4f3f99446b71c3de547c08ecf44d99d5a0d2b99c57d375436e88d4b 02-person-top-dark b94cff568ca239e4e6241f76abde8c0cbaba466e406a86b02feed23d6441f747 04-check-what-we-read-light 66e2aa37c3e28e05d7e2a41b0a084b782fd680c74626eb333f5c7af617346170 04-check-what-we-read-dark | shasum -a 256 -c --quiet - && ! grep -qF '04-check-what-we-read' src/components/PhoneFrame.astro && grep -qF '.frame[data-crop="fields"] .screen { aspect-ratio: 1320 / 2128; }' src/styles/site.css && grep -qF '.frame[data-crop="fields"] img { object-position: 50% 23.243%; }' src/styles/site.css && npm run build && npm run check && test -n "$(find dist -name '04-check-what-we-read-*.webp')" && test -z "$(find dist -name '*.png' ! -name favicon.png ! -name favicon-32.png ! -name apple-touch-icon.png ! -name og-image.png)" && node scripts/check-text.mjs dist/index.html .planning/phases/04-visuals-and-polish/copy/index.txt && node scripts/check-text.mjs dist/features.html .planning/phases/04-visuals-and-polish/copy/features.txt && for c in hero rows top shots wrap; do node .planning/phases/06-1.1-update/measure.mjs $c || exit 1; done && npm run check:layout && npm run check:a11y`
 
-- [ ] 06-08: The Keep something sheet on the Features Scanning stage
+- [x] 06-08: The Keep something sheet on the Features Scanning stage
   Requirements: UPD-02, UPD-05
   Files: src/assets/shots/09-keep-something-light.png and -dark.png (new), src/components/PhoneFrame.astro, src/styles/site.css, src/pages/features.astro, .planning/phases/04-visuals-and-polish/copy/features.txt
   Copy entries: UA-6, UF-7 (changed by Jake, 2026-12-11; decision 20)
@@ -265,7 +265,7 @@ If an alt text or UF-7 changes later, the session that records it updates the st
   Acceptance: the Scanning stage holds only the sheet frame, showing Cancel, "What do you want to keep?", its line, "Not sure? We’ll check", and the People group through Medical record, in both themes; the ScanCard strings are gone from Features and stay on Home; the Scanning prose's fourth paragraph is UF-7 as changed, and the old UF-7 is gone.
   Verify command: `printf '%s  src/assets/shots/%s.png\n' 7ef4f92b73e434c4829f0751c32e1ab539c3ceb001dd01e6e5f7501e72689576 09-keep-something-light 598d087e851d8d40dd4ce2f885a35ae063dad4d69e8606ebd86485505d7d4772 09-keep-something-dark | shasum -a 256 -c --quiet - && grep -qF 'Nothing is saved until you check it. On “Check what we read,” atHand marks any field it is unsure of with “Check this,” and you can correct any field or retake the photo before saving.' src/pages/features.astro && ! grep -qF 'check it on “Check what we read.”' src/pages/features.astro && grep -qF '.frame[data-crop="keep"] .screen { aspect-ratio: 1320 / 1886; }' src/styles/site.css && grep -qF '.frame[data-crop="keep"] img { object-position: 50% 24.44%; }' src/styles/site.css && ! grep -q 'ScanCard' src/pages/features.astro && grep -q '<ScanCard />' src/pages/index.astro && npm run build && npm run check && test -z "$(find dist -name '*.png' ! -name favicon.png ! -name favicon-32.png ! -name apple-touch-icon.png ! -name og-image.png)" && node scripts/check-text.mjs dist/features.html .planning/phases/04-visuals-and-polish/copy/features.txt && node scripts/check-text.mjs dist/index.html .planning/phases/04-visuals-and-polish/copy/index.txt && for c in keep top shots wrap; do node .planning/phases/06-1.1-update/measure.mjs $c || exit 1; done && npm run check:layout && npm run check:a11y`
 
-- [ ] 06-09: The medical record PDF on the Features Codes and PDFs stage
+- [x] 06-09: The medical record PDF on the Features Codes and PDFs stage
   Requirements: UPD-03, UPD-05
   Jake's choice (2026-12-11, CONTEXT.md decision 20): the PDF frame alone, in place of UF-15. The plan placed the Wi-Fi and PDF Check what we read pairs side by side; 1.1.0 checks a Wi-Fi code on "Keep this document" instead (Facts confirmed at REVISE), so the Wi-Fi pair is dropped from wave 2 and UA-7 is not used. The live Wi-Fi copy (UF-11, US-7) stays true.
   Files: src/assets/shots/11-check-pdf-light.png and -dark.png (new), src/components/PhoneFrame.astro, src/styles/site.css, src/pages/features.astro, .planning/phases/04-visuals-and-polish/copy/features.txt
@@ -279,7 +279,7 @@ If an alt text or UF-7 changes later, the session that records it updates the st
   Acceptance: the Codes and PDFs stage holds only the PDF frame, showing Check what we read for "Medical record for Sam Rivera" with Blood type O+ selected, "Check this", the line `Page 1: “Blood type: O+”`, and the note below it, in both themes; the UF-15 strings are gone.
   Verify command: `printf '%s  src/assets/shots/%s.png\n' 03dbe1761546d9b958389d06d316cdbe2fea5bf98caf7243f764197f3693863f 11-check-pdf-light db30a3d6404db764cc48587ad284fbb29c1a0b8e28894a5331131b619813552f 11-check-pdf-dark | shasum -a 256 -c --quiet - && grep -qF '.frame[data-crop="pdf"] .screen { aspect-ratio: 1320 / 1969; }' src/styles/site.css && grep -qF '.frame[data-crop="pdf"] img { object-position: 50% 19.132%; }' src/styles/site.css && ! grep -qF 'Wi-Fi codes fill in a home' src/pages/features.astro && npm run build && npm run check && test -z "$(find dist -name '*.png' ! -name favicon.png ! -name favicon-32.png ! -name apple-touch-icon.png ! -name og-image.png)" && node scripts/check-text.mjs dist/features.html .planning/phases/04-visuals-and-polish/copy/features.txt && for c in codes keep top shots wrap; do node .planning/phases/06-1.1-update/measure.mjs $c || exit 1; done && npm run check:layout && npm run check:a11y`
 
-- [ ] 06-10: The reminder pair on the Features Reminders stage
+- [x] 06-10: The reminder pair on the Features Reminders stage
   Requirements: UPD-04, UPD-05
   Files: src/assets/shots/08-reminder-light.png and -dark.png (new), src/components/PhoneFrame.astro, src/styles/site.css, src/pages/features.astro, .planning/phases/04-visuals-and-polish/copy/features.txt
   Copy entries: UA-9 (UF-28 leaves the page; UH-5 stays on Home)

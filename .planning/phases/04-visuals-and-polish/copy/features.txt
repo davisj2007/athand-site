@@ -103,13 +103,13 @@ Homes
 Financial accounts
 Contacts
 Custom records
+# R2-1 to R2-4 left the Scanning stage in phase 06 wave 2 (06-08); “Check what we read” stays in UF-7
 Check what we read
-Change anything that’s wrong before you save.
-What we read
-Member ID
-XYZ000000000
-Group number
-00000
+!Change anything that’s wrong before you save.
+!What we read
+!Member ID
+!XYZ000000000
+!Group number
 Example suggestion banner: Flight to Denver, your recommended info is ready
 !Time of day
 Your calendar, if you allow it
@@ -132,7 +132,8 @@ A one-time copy, not sync
 Light
 Dark
 # Alt text: A2 page top; F-A1 and F-A2 the Light and dark frames (phase 04.3)
-alt: Sam Rivera’s record in atHand. A Personal section lists full name, relationship, and date of birth, followed by Medical and Documents sections, each with Scan and Upload buttons.
+# UA-4 (phase 06 wave 2, 06-07): the 1.1 02-person-top pair replaces A2
+alt: Sam Rivera’s record in atHand. A Personal section lists full name, relationship, date of birth, and blood type. Below it, a Medical section has Scan and Upload buttons above the blood type and insurance details.
 alt: Close view of the atHand home screen in Light appearance, with the Flight to Denver banner and Your People.
 alt: The same view in Dark appearance.
 # Phase 05 (App Store badge, PRs #55 to #57): the badge link, and its two decorative images (empty alt)
@@ -143,8 +144,12 @@ alt:
 Tap Keep something, and check what atHand read before it’s saved.
 Keep something, at the bottom of Home, adds any document. Pick what you want to keep, scan it, choose a photo, or choose a PDF, then pick who or what it is for. Not sure what it is? Choose “Not sure? We’ll check,” and atHand works it out when it can, or asks you.
 atHand reads the barcode on the back of a driver’s license and fills in your name, birth date, address, license number, dates, and more when the card carries them, and keeps photos of the front and back. It reads the machine-readable lines in a passport and suggests matches from the text on other documents. Recognition runs on your iPhone.
-Nothing is saved until you check it on “Check what we read.” atHand marks any field it is unsure of with “Check this,” and you can correct any field or retake the photo before saving.
+# UF-7 changed in phase 06 wave 2 (06-08; Jake, 2026-12-11)
+!Nothing is saved until you check it on “Check what we read.” atHand marks any field it is unsure of with “Check this,” and you can correct any field or retake the photo before saving.
+Nothing is saved until you check it. On “Check what we read,” atHand marks any field it is unsure of with “Check this,” and you can correct any field or retake the photo before saving.
 Anything atHand can’t read can still be kept as a photo or PDF, on a record you pick or in a new custom record.
+# UA-6 (phase 06 wave 2, 06-08): the 09-keep-something frame on the Scanning stage
+alt: The “What do you want to keep?” sheet. Below the title are a “Not sure? We’ll check” option and a People group listing Driver’s license, Passport, Health insurance card, and Medical record, each with what atHand reads from it.
 # Codes and PDFs: UF-9 to UF-15
 QR codes, barcodes, and PDFs
 atHand reads codes and PDFs on your iPhone, and you check what it found.
@@ -152,10 +157,12 @@ When a document carries a QR code or barcode, atHand uses it only when it can te
 A web address from a code is kept as a link. It opens only when you tap it and confirm the full address. atHand never opens a link on its own.
 You can choose a PDF from Files for any document. atHand reads blood type from a medical record PDF, from its text or a scanned page, and shows the line it found so you can check it before saving. Other PDFs are kept on the record without being read.
 Codes and PDFs are read on your iPhone, and nothing is sent.
-Read on your iPhone
-Wi-Fi codes fill in a home
-Contact codes fill in a contact
-Links open only after you confirm
+# UF-15 left the stage in phase 06 wave 2 (06-09); the 11-check-pdf frame, UA-8
+!Read on your iPhone
+!Wi-Fi codes fill in a home
+!Contact codes fill in a contact
+!Links open only after you confirm
+alt: The “Check what we read” screen for a one-page medical record PDF for Sam Rivera. The Blood type field shows O+ selected and marked “Check this,” above the line it was read from, “Blood type: O+” on page 1.
 # Suggestions: UF-18, UF-20, UF-21 (UF-17 is FE16 and UF-19 is FE18 above)
 Suggestions come from your calendar and your location, if you allow them. atHand compares upcoming event titles with a keyword list and works out what kind of place you are near, on your iPhone.
 A suggestion banner says only that your information is ready. It never names a category, such as medical. When nothing matches with confidence, atHand shows no banner.
@@ -167,10 +174,11 @@ atHand keeps expiration dates for driver’s licenses, passports, TSA PreCheck a
 A reminder shows on Home 6 months before a passport expires and 60 days before anything else does, and stays after the date has passed until you change it. The record shows an “Expires soon” or “Expired” label beside the date.
 Reminders name the document and whose it is, such as “Your passport expires in 45 days.” Unlike a suggestion banner, they say what they are about.
 Reminders show whether suggestions are on or off, and need no permission. Dismiss one and it comes back at the next step: 30 days before the date, then on the date. atHand doesn’t send notifications, so you see reminders when you open the app.
-Example reminder banner: Your passport expires in 45 days
-Sam Rivera
-Self
-Expires soon
+# UF-28 left the stage in phase 06 wave 2 (06-10); the 08-reminder frame, UA-9. “Expires soon” stays in UF-25.
+!Example reminder banner: Your passport expires in 45 days
+!Sam Rivera
+!Self
+alt: Close view of the atHand home screen. A banner reads “Your passport expires in 45 days.” Below the search field, Sam Rivera’s row under Your People shows Self and an Expires soon label.
 # Accessibility: UF-29 to UF-34 (UF-35 is the Light and Dark captions)
 Accessibility
 Works with VoiceOver and larger text, in light or dark.
