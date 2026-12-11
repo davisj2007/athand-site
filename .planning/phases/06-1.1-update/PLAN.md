@@ -132,7 +132,7 @@ Copy, privacy, live cards, the 1.1 Home pair, and the removal of the 1.0 frame a
   Acceptance: both PNGs equal the app repo's files; the hero shows the 1.1 Home with UA-1 in both themes; the Features pair shows the banner and all of Your People, cut in the gap above Your Vehicles, in both frames; the old alts are gone.
   Verify command: `cmp <(git -C ../athandapp show 116fdd4:docs/store/screenshots/01-home-suggestion.png) src/assets/shots/01-home-light.png && cmp <(git -C ../athandapp show 116fdd4:docs/store/screenshots/08-home-dark.png) src/assets/shots/01-home-dark.png && grep -qF '.frame[data-crop="suggest"] .screen { aspect-ratio: 1320 / 1424; }' src/styles/site.css && grep -qF '.frame[data-crop="suggest"] img { object-position: 50% 11.911%; }' src/styles/site.css && ! grep -rqF 'three suggested records' src && ! grep -rqF 'and the Suggested for you list' src && npm run build && npm run check && node scripts/check-text.mjs dist/index.html .planning/phases/04-visuals-and-polish/copy/index.txt && node scripts/check-text.mjs dist/features.html .planning/phases/04-visuals-and-polish/copy/features.txt && node .planning/phases/06-1.1-update/measure.mjs hero && npm run check:layout && npm run check:a11y`
 
-- [ ] 06-03: The Free and One-time purchase card replaces the paywall image
+- [x] 06-03: The Free and One-time purchase card replaces the paywall image
   Requirements: UPD-06, UPD-05
   Files: src/components/PlanCard.astro (new), src/components/PhoneFrame.astro, src/styles/site.css, src/pages/index.astro, src/pages/pricing.astro, src/assets/shots/07-paywall-perks-light.png and -dark.png (deleted), .planning/phases/04-visuals-and-polish/copy/index.txt, pricing.txt
   Copy entries: UP-1, UP-2, UP-3

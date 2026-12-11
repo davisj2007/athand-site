@@ -4,6 +4,7 @@ import Chips from "../components/Chips.astro";
 import AppStoreBadge from "../components/AppStoreBadge.astro";
 import Icon from "../components/Icon.astro";
 import PhoneFrame from "../components/PhoneFrame.astro";
+import PlanCard from "../components/PlanCard.astro";
 import PrivacyBand from "../components/PrivacyBand.astro";
 import RecordTypes from "../components/RecordTypes.astro";
 import ScanCard from "../components/ScanCard.astro";
@@ -181,9 +182,7 @@ const ld = {
         <p class="section-line">Your own record is free. One purchase unlocks everything else. No subscription, no ads, no account.</p>
         <p><a class="cta" href="/pricing.html">See pricing<Icon name="arrow" size={20} /></a></p>
       </div>
-      <div class="shot-panel">
-        <PhoneFrame shot="07-paywall-perks" crop="perks" alt="The atHand unlock screen, headed “Unlock everything atHand knows.” Its list reads: add your household, vehicles, pets, homes, and more; scan documents for every record, not just yours; your information stays on this device; one purchase, no subscription, no ads, no account." />
-      </div>
+      <div class="stage"><PlanCard /></div>
     </div>
   </section>
 

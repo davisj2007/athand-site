@@ -49,8 +49,15 @@ href: /support.html
 Free to download
 Your own record is free
 One purchase unlocks everything else
-# Alt text: A8 (PP1)
-alt: The atHand unlock screen, headed “Unlock everything atHand knows.” Its list reads: add your household, vehicles, pets, homes, and more; scan documents for every record, not just yours; your information stays on this device; one purchase, no subscription, no ads, no account.
+# Alt text: A8 (PP1) left in phase 06 (decision 13); the alt rule now rejects that image.
 # Phase 05 (App Store badge, PRs #55 to #57): the badge link, and its two decorative images (empty alt)
 href: https://apps.apple.com/app/apple-store/id6817842698?pt=129145504&ct=site&mt=8
 alt:
+# Phase 06 decision 13: the plan card (UP-1, UP-2) replaces the 07-paywall-perks image
+Free
+Your own record
+Scanning and photos for your record
+App lock and backups
+One-time purchase
+Records for your household, vehicles, pets, homes, and more
+No subscription, no ads, no account

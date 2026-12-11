@@ -1,0 +1,23 @@
+---
+// What is free and what the one-time purchase adds, as live HTML in place of
+// the paywall image (phase 06 decision 13). It shows no price: the
+// App Store shows the price before you buy. The group name is read, not shown.
+import Icon from "./Icon.astro";
+---
+<div class="mock plan-card" role="group" aria-label="What’s free and what the unlock adds">
+  <div class="plan">
+    <p class="mock-title">Free</p>
+    <ul class="fact-list">
+      <li><Icon name="check" size={20} />Your own record</li>
+      <li><Icon name="check" size={20} />Scanning and photos for your record</li>
+      <li><Icon name="check" size={20} />App lock and backups</li>
+    </ul>
+  </div>
+  <div class="plan">
+    <p class="mock-title">One-time purchase</p>
+    <ul class="fact-list">
+      <li><Icon name="check" size={20} />Records for your household, vehicles, pets, homes, and more</li>
+      <li><Icon name="check" size={20} />No subscription, no ads, no account</li>
+    </ul>
+  </div>
+</div>

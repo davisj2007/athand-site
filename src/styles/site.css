@@ -400,9 +400,6 @@ footer.site a:hover { text-decoration-thickness: 2px; }
 .frame[data-crop="fields"] img { object-position: 50% 11.911%; }
 .frame[data-crop="lock"] .screen { aspect-ratio: 1320 / 1388; }
 .frame[data-crop="lock"] img { object-position: 50% 87.027%; }
-/* The perks file is already the perks region, so the whole image shows. */
-.frame[data-crop="perks"] .screen { aspect-ratio: 1320 / 1208; }
-.frame[data-crop="perks"] img { object-position: 50% 50%; }
 :is(.frame, .pair) figcaption {
   margin-top: var(--space-3);
   text-align: center;
@@ -650,18 +647,6 @@ footer.site a:hover { text-decoration-thickness: 2px; }
   line-height: var(--leading-normal);
   color: var(--text-muted);
 }
-.shot-panel {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: flex-start;
-  gap: var(--space-4);
-  padding: var(--space-10) var(--space-6);
-  background: var(--surface-chip);
-  border-radius: var(--radius-card);
-  min-width: 0;
-  max-width: 100%;
-}
 .pair {
   flex: 1 1 140px;
   max-width: 240px;
@@ -722,6 +707,18 @@ footer.site a:hover { text-decoration-thickness: 2px; }
   font-size: 1rem;
   font-weight: 600;
   color: var(--text-muted);
+}
+
+/* Plan card (phase 06 decision 13): what is free and what the unlock adds. */
+.plan-card { gap: var(--space-6); }
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.plan + .plan {
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--divider);
 }
 
 /* Entity badges (HOME-DESIGN-AMENDMENTS.md, Entity badges): the badge holds
