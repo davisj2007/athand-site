@@ -1,23 +1,27 @@
 # State
 
-Current phase: 06 (1.1-update). Current step: REVISE for wave 2 done (2026-12-11), with Jake's answers applied on the same PR (#62); PLAN.md Approved for wave 2 once PR #62 merges. Wave 1 (06-01 to 06-06) is merged (PR #61).
+Current phase: 06 (1.1-update). Current step: EXECUTE wave 2 done (2026-12-11), PR open. All waves (06-01 to 06-10) are checked. Wave 1 is merged (PR #61).
 Phases 01, 02, 03, 04, 04.2, 04.3, and 05 are Done. Phase 04.1 is folded into 06 (FEAT-01 moved, unchanged).
 
 ## Next action
 
-1. Jake merges the REVISE PR #62 (branch revise/06-wave2-captures).
-2. EXECUTE phase 06 wave 2 (06-07 to 06-10), locally on Jake's Mac, where handoff/screenshots-1.1/ holds the captures.
+1. Jake merges the wave 2 EXECUTE PR (branch execute/06-1.1-update-wave2).
+2. VERIFY phase 06.
 
 ## Waiting on Jake
 
-- Merge PR #62.
+- Merge the wave 2 EXECUTE PR.
 - App repo, outside this site: the stale app version line at athand-project-brief.md:3 (already in the app repo's BACKLOG.md).
 
 ## Blockers
 
-None. The 10-check-wifi capture (1.1.0 checks a Wi-Fi code on "Keep this document", not "Check what we read") is resolved: Jake dropped the pair from wave 2 (CONTEXT.md decision 20).
+None.
 
 ## Last session
+
+EXECUTE phase 06 wave 2 (2026-12-11), local session on Jake's Mac, branch execute/06-1.1-update-wave2 from main bbf9cb5 (REVISE PR #62 merged). PLAN.md set Approved 2026-12-11 (Jake approved the plan, including the wave 2 REVISE, in the prompt). Completed 06-07 to 06-10, one commit each: the 1.1 02-person-top and 04-check-what-we-read retakes (UA-4 on the Features page top; the 04 frame back in Home row 2 with UA-5 and the `fields` crop at rows 172 to 2299; the glob exclusion removed); the 09-keep-something sheet on the Features Scanning stage (`keep`, UA-6) with UF-7 as Jake changed it; the 11-check-pdf frame alone on the Codes and PDFs stage (`pdf`, UA-8) in place of UF-15; the 08-reminder frame on the Reminders stage (`reminder`, UA-9) in place of the live banner and UF-28 card, with the `.stage-stack > .mock` and `.mock .expires` rules deleted. Every PNG matches its REVISE sha256 (S42). Every task's verify passed, with build, check, tokens:check (116fdd4), check:external, check:layout, and check:a11y; at the end check:links (61), check:content, check-text on all six fixtures, and S2, S6″, S8′, S9′, S10′, S14‴, S20, S26′, S33, S34, S36, S37, S39, S40, and S42 pass. Browser check in SUMMARY.md. No deviations beyond PLAN.md's Approved status riding in the 06-07 commit; no BACKLOG items; measure.mjs and CONTEXT.md unchanged.
+
+## Previous session
 
 REVISE phase 06 for wave 2 (2026-12-11), local session on branch revise/06-wave2-captures from main cda53e3 (wave 1 EXECUTE PR #61 merged). With Jake's approval of the method in the prompt, captured the wave 2 screenshots in the iOS Simulator: a read-only `git archive` export of the app repo at 116fdd4 in the session scratchpad (no worktree, branch, or file in ~/dev/athandapp), Release build for x86_64 under Rosetta with arm64 excluded, the scratch-only build fixes and lib/entitlement.ts unlock patch, on the iPhone 17 Pro Max simulator, iOS 26.4, with the sample household already there, 9:41 status bar, light and dark, 1320 by 2868. Five pairs in handoff/screenshots-1.1/ (02-person-top, 04-check-what-we-read, 08-reminder, 09-keep-something, 11-check-pdf), each viewed: no price, paywall, lock badge, "Locked" row, debug overlay, or real data. 10-check-wifi blocked (1.1.0 sends a Wi-Fi code to "Keep this document"); that screen kept as a labeled candidate. Restored the simulator (Sam's date of birth cleared again, passport back to January 23, 2027 as found, sample PDF removed from Files, status bar cleared); the Wi-Fi QR image stays in the device's Photos, and the scratch build of 1.1.0 stays installed over the earlier capture build; the scratch copy, build, and sample files were deleted. PLAN.md (Draft, revised): Facts confirmed at REVISE (method, source commit, device, sha256 of every capture, measured crops `fields` 172 to 2299, `keep` 240 to 2125, `pdf` 172 to 2140, `reminder` 394 to 1254), 06-07 to 06-10 written in full (06-10 puts the reminder pair in place of UF-28 so every Features stage holds one visual; 06-09 as the PDF frame alone pending Jake's choice), S14‴, S33 with the new checks, S42 (capture hashes), Superseded checks, Files in scope, Risks, and the self-check re-run (pass). measure.mjs: rows, features, label (Home's reminder banner only), and shots describe the wave 2 end state; new top, keep, codes, and reminder checks; shot names match two digits. Dry-ran all four tasks on a temporary tree: every verify and check passed; the site files were restored. CONTEXT.md: wave 2 alt text UA-4, UA-5, UA-6, UA-8, UA-9 (Draft; UA-7 reserved), status Needs answers. Findings reported, no copy changed: UF-7 names "Check what we read" for routes that use "Keep this document", and the live 1.0 02-person-top lacks the blood type row 1.1.0 shows. Planning files only; no site code changed.
 
