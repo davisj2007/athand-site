@@ -56,17 +56,11 @@ Design contract: .planning/phases/04-visuals-and-polish/design/HOME-DESIGN.md (a
 
 Exit: every page matches HOME-DESIGN.md with Approved copy only, the audit passes with no open issues, and Jake signs off the browser checklist.
 
-## 04.1 features-accessibility: Blocked (gated on the app repo's TestFlight passes)
+## 04.1 features-accessibility: Folded into 06
 
-Requirements: FEAT-01.
+Requirements: FEAT-01 (moved to phase 06, unchanged).
 Inserted at phase 04 SHIP (2026-10-26) under decision 21 of phase 04 CONTEXT.md: the app repo had not recorded its TestFlight VoiceOver and Dynamic Type passes (davisj2007/athandapp phase 07 VERIFY not yet run; origin/main 60032bf).
-
-- A section on the Features page about VoiceOver, larger text (Dynamic Type), and light and dark, citing the brief's Accessibility floor and Release requirements.
-- Its copy is drafted in DISCUSS and approved by Jake in ANSWERS, like every other string.
-
-Gate: do not start DISCUSS until the app repo records its TestFlight VoiceOver and Dynamic Type passes as done.
-
-Exit: the Features page carries the accessibility section with Approved copy only, each claim cited in the PR, and every phase 04 check still passes.
+Folded into phase 06 on 2026-12-10 (Jake): the gate is met. The app repo's STATE.md records the VoiceOver and largest-text passes in 1.0 acceptance and in the 1.1.0 (15) device run (davisj2007/athandapp at 116fdd4).
 
 ## 04.2 design-polish: Done
 
@@ -98,19 +92,23 @@ Goal: Home and Features drive downloads.
 
 Exit: Home and Features match the amended design with Approved copy only, each claim cited in the PR, the comparison passes at 320px, at 400% zoom, without color, and under VoiceOver, and every phase 04 and 04.2 check still passes with fixtures updated.
 
-## 05 launch-flip: Blocked (gated on App Store approval)
+## 05 launch-flip: Done
 
 Requirements: LCH-01..04.
+Delivered by davisj2007/athand-site#55, #56, and #57, at Jake's direct request outside the DISCUSS-to-SHIP loop, all merged to main. Jake's browser check passed.
 
 - The official App Store badge, used per Apple's marketing guidelines.
-- The App Store link.
+- The App Store link (the `site` campaign link since #57).
 - The apple-itunes-app meta tag with app-id=6817842698.
 - Removal of the coming-soon state.
 
-Gate: do not start DISCUSS until the prompt states that Apple approved atHand and the listing is live.
-
 Exit: every page that mentions availability points to the live listing, and no coming-soon wording remains.
+
+## 06 1.1-update: Planned
+Requirements: UPD-01..09, FEAT-01.
+The site describes atHand 1.1 as Brief v4.27 and the released 1.1.0 define it: Keep something, PDF and QR reading, expiration reminders, and suggestions from calendar and location only. Screenshots are retaken from the 1.1 tree. The privacy policy, privacy overview, and support answers are updated.
+Exit: VERIFY PASS; Jake's live browser check at SHIP.
 
 ## Order
 
-01, 02, 03, 04, 04.2, and 04.3 done. 04.1 once the app repo records its TestFlight VoiceOver and Dynamic Type passes. 05 once Apple approves the app. The two gates are independent; whichever opens first runs first.
+01, 02, 03, 04, 04.2, 04.3, and 05 done. 04.1 folded into 06. 06 next.
