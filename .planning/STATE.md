@@ -1,25 +1,30 @@
 # State
 
-Current phase: 04.1 (features-accessibility), gated on the app repo's TestFlight VoiceOver and Dynamic Type passes. Phase 05 is gated on App Store approval.
-Current step: phase 04.3 SHIP done (2026-10-27). Next step is DISCUSS for whichever gated phase opens first: 04.1 or 05.
-Phases 01, 02, 03, 04, 04.2, and 04.3 are Done.
+Current phase: 06 (1.1-update). Current step: DISCUSS done (2026-12-10); CONTEXT.md Needs answers. Next step is ANSWERS.
+Phases 01, 02, 03, 04, 04.2, 04.3, and 05 are Done. Phase 04.1 is folded into 06 (FEAT-01 moved, unchanged).
 
 ## Next action
 
-1. Jake merges the SHIP PR (branch ship/04.3-conversion).
-2. Then: DISCUSS phase 04.1 once the app repo records its TestFlight VoiceOver and Dynamic Type passes, or DISCUSS phase 05 once Apple approves atHand and the listing is live. Run phases one at a time.
+1. Jake merges the DISCUSS PR (branch discuss/06-1.1-update).
+2. Jake answers the seven open questions and approves or edits the Copy drafts in .planning/phases/06-1.1-update/CONTEXT.md.
+3. Then: ANSWERS phase 06.
 
 ## Waiting on Jake
 
-- Merge the SHIP PR (branch ship/04.3-conversion).
-- App repo, outside this site: the TestFlight VoiceOver and Dynamic Type passes that gate phase 04.1 (FEAT-01); the car-connectivity brief-versus-code item and the Settings location string in BACKLOG.md.
-- App Store approval, which gates phase 05.
+- Merge the DISCUSS PR (branch discuss/06-1.1-update).
+- Answers to phase 06 questions 1 to 7, and approval of the Copy drafts.
+- Wave 2 only (if the split is confirmed): 1.1 screenshot captures as light and dark pairs, per question 4.
+- App repo, outside this site: the stale app version line at athand-project-brief.md:3 (already in the app repo's BACKLOG.md).
 
 ## Blockers
 
-None.
+- Brief conflict (phase 06 CONTEXT.md, Brief conflict): Home (src/pages/index.astro:185) and Pricing (src/pages/pricing.astro:12) show 07-paywall-perks, and Brief v4.27, Release requirements, Store listing, says no public screenshot shows the paywall. UPD-06 removes it; Jake chooses the replacement at ANSWERS (question 2). The live site shows it until phase 06 wave 1 merges.
 
 ## Last session
+
+DISCUSS phase 06 (2026-12-10), local session on branch discuss/06-1.1-update from main 9242118 (PR #57 merged). atHand 1.1.0 was released on the App Store on 2026-12-10. With Jake's authorization: ROADMAP.md marks phase 05 Done (PRs #55, #56, #57; Jake's browser check passed) and phase 04.1 Folded into 06, and adds phase 06 1.1-update; REQUIREMENTS.md marks LCH-01 to LCH-04 Done, moves FEAT-01 to phase 06 unchanged, and adds UPD-01 to UPD-09 (Open). Read Brief v4.27, docs/store/metadata.md, docs/store/screenshots.md, and the app's 1.1 strings at app repo 116fdd4. Grepped the whole site: confirmed the prompt's stale list and found two more (Support's "Contextual Surfacing" and "Context mode" names; the 1.0 Check what we read frame on Home row 2). Compared the site's shots with the app repo's 1.1 store shots: 01-home and 04-check-what-we-read are 1.0 screens; the store pair 01-home-suggestion and 08-home-dark is a 1.1 light and dark pair. Wrote .planning/phases/06-1.1-update/CONTEXT.md: 80 copy entries (71 Draft), screenshot placement, a two-wave proposal, the paywall brief conflict, and seven open questions. One BACKLOG item. Planning files only; no site code changed; checks not run.
+
+## Previous session
 
 App Store campaign link (2026-11-18), at Jake's direct request, outside the DISCUSS-to-SHIP loop: branch launch/site-campaign-link from main (326037f, PR #56 merged). Every App Store link now uses the `site` campaign link https://apps.apple.com/app/apple-store/id6817842698?pt=129145504&ct=site&mt=8 so App Store Connect can attribute installs from the site. APP_STORE_URL in AppStoreBadge.astro changed; Support's "free download on the App Store" link now uses the same constant. Badge artwork, alt text, and the apple-itunes-app meta tag are unchanged. Built links: Home 2, Features 1, Pricing 1, Support 1. The site has no analytics (zero third-party requests rule), so link clicks are not measured on the site; App Store Connect campaign installs are the only measure.
 

@@ -64,9 +64,9 @@ Design contract: .planning/phases/04-visuals-and-polish/design/HOME-DESIGN.md. W
 - A11Y-05: with Reduce Motion on, no animation or transition runs beyond an instant change. Done
 - A11Y-06: the audit results and Jake's browser result are recorded in VERIFY.md. Done
 
-## Features accessibility section (phase 04.1, gated on the app repo's TestFlight passes)
+## Features accessibility section (phase 06; was 04.1)
 
-Moved from phase 04 at SHIP (2026-10-26) under phase 04 CONTEXT.md decision 21.
+Moved from phase 04 at SHIP (2026-10-26) under phase 04 CONTEXT.md decision 21. Moved from phase 04.1 to phase 06 on 2026-12-10 (Jake), unchanged: the gate is met (the app repo's STATE.md at 116fdd4 records the VoiceOver and largest-text passes in 1.0 acceptance and in the 1.1.0 (15) device run).
 
 - FEAT-01: the Features page gains a section on VoiceOver, larger text (Dynamic Type), and light and dark, citing the brief's Accessibility floor and Release requirements. It is drafted only after the app repo records its TestFlight VoiceOver and Dynamic Type passes as done; until then it stays out of the site. Open
 
@@ -88,9 +88,20 @@ Inserted by Jake on 2026-10-26, before phase 05, with no gate. Design contract: 
 - CNV-06: every new or changed string was drafted in phase 04.3 DISCUSS, approved by Jake in ANSWERS, and cites the brief section or approved site string it comes from; each PR that places copy lists every claim with its citation. No price or currency appears anywhere; no token, site variable, or dependency is added. Done
 - CNV-07: every phase 04 and 04.2 check keeps passing (check-text with the index and features fixtures rewritten from Approved copy, check:layout, check:a11y, check:external, check:links, check:content, tokens:check, and measure.mjs), plus new measurements for the comparison (320px, 400% zoom, no color, VoiceOver structure), the chip rows, and the store slot height. Screenshots no page uses stay in src/assets/shots/ and are left out of the build. Done
 
-## Launch flip (phase 05, gated on App Store approval)
+## Launch flip (phase 05)
 
-- LCH-01: the official Download on the App Store badge, from Apple's marketing resources and used per Apple's guidelines (size, clear space, no alteration), self-hosted. Open
-- LCH-02: every availability mention links to the App Store listing for app id 6817842698. Open
-- LCH-03: every page carries `<meta name="apple-itunes-app" content="app-id=6817842698">`. Open
-- LCH-04: no coming-soon wording remains anywhere on the site. Open
+- LCH-01: the official Download on the App Store badge, from Apple's marketing resources and used per Apple's guidelines (size, clear space, no alteration), self-hosted. Done
+- LCH-02: every availability mention links to the App Store listing for app id 6817842698. Done
+- LCH-03: every page carries `<meta name="apple-itunes-app" content="app-id=6817842698">`. Done
+- LCH-04: no coming-soon wording remains anywhere on the site. Done
+
+## 1.1 update (phase 06)
+- UPD-01: Suggestion copy matches Brief v4.27: suggestions come from calendar and location matches only, behind one Use suggestions switch that is on by default. Time of day, weekday or weekend, and recent use are removed from every page and from the SuggestionBanner chips. Open
+- UPD-02: Keep something replaces Scan to add everywhere. Home and Features describe adding from a scan, a photo, or a PDF, with "Not sure? We'll check," and every capture confirmed on Check what we read. Open
+- UPD-03: Home and Features describe QR and barcode reading (Wi-Fi to a Home, a contact card to a Contact, a web address kept as a link that opens only after a tap and a confirmation showing the full address) and PDF reading (blood type from a Medical record; other PDFs kept unread). Every claim is literally true of 1.1.0. Open
+- UPD-04: Expiration reminders are described: which documents, the lead times, that they show even with suggestions off, and that they name the document. Any "never names a category" claim is scoped to the suggestion banner. Open
+- UPD-05: Every screenshot on the site comes from the 1.1 tree: 1320 by 2868, light and dark pairs, the sample household only, no price, paywall, or lock badge. Alt text describes the new screens; nothing mentions "Suggested for you." Open
+- UPD-06: 07-paywall-perks is removed from Home and Pricing, per the brief's rule that no public screenshot shows the paywall, and replaced as Jake decides. Open
+- UPD-07: The privacy policy and privacy overview state that PDFs and QR codes are read on the device and nothing is sent, and that a web address from a QR code opens only when the user taps it. The three kinds of connection are unchanged. The policy's Last updated date is the date this phase publishes. /privacy.html keeps its URL. Open
+- UPD-08: Support answers cover Keep something, PDFs, QR codes, expiration reminders, the Use suggestions switch, backup progress, and How atHand works in Settings. Answers that name time of day or Scan to add are corrected. /support.html keeps its URL. Open
+- UPD-09: Meta descriptions and the Open Graph image are reviewed and change only where a claim changes. Open
