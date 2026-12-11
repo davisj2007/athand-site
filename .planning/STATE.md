@@ -1,25 +1,29 @@
 # State
 
-Current phase: 06 (1.1-update). Current step: ANSWERS done (2026-12-10); CONTEXT.md Ready. Next step is PLAN.
+Current phase: 06 (1.1-update). Current step: PLAN done (2026-12-10); PLAN.md Draft. Next step is EXECUTE wave 1.
 Phases 01, 02, 03, 04, 04.2, 04.3, and 05 are Done. Phase 04.1 is folded into 06 (FEAT-01 moved, unchanged).
 
 ## Next action
 
-1. Jake merges the ANSWERS PR (branch answers/06-1.1-update).
-2. Then: PLAN phase 06 (two waves, decision 12; wave 2's alt text is drafted and approved before wave 2's EXECUTE, decision 15).
+1. Jake reviews and merges the PLAN PR (branch plan/06-1.1-update), including the Superseded checks in PLAN.md.
+2. Then: EXECUTE phase 06 wave 1 (06-01 to 06-06), with the prompt stating Jake approves the plan.
 
 ## Waiting on Jake
 
-- Merge the ANSWERS PR (branch answers/06-1.1-update).
-- Wave 2 only: the six 1.1 captures as light and dark pairs (phase 06 CONTEXT.md, decision 15), then approval of their alt text before wave 2's EXECUTE.
-- Wave 1 EXECUTE: merge the wave 1 PR the same day it is opened, since the privacy policy's Last updated date is that day (decision 18).
+- Review and merge the PLAN PR (branch plan/06-1.1-update); approve the plan and its Superseded checks in the EXECUTE prompt.
+- Wave 1 EXECUTE: merge the wave 1 PR the same day it is opened, since 06-06 sets the privacy policy's Last updated date to that day (decision 18).
+- Wave 2 only: the six capture pairs in handoff/screenshots-1.1/ (02-person-top, 04-check-what-we-read, 08-reminder, 09-keep-something, 10-check-wifi, 11-check-pdf, each -light.png and -dark.png), then a REVISE session to complete 06-07 to 06-10 and approval of their alt text before wave 2's EXECUTE (decision 15).
 - App repo, outside this site: the stale app version line at athand-project-brief.md:3 (already in the app repo's BACKLOG.md).
 
 ## Blockers
 
-None. The paywall brief conflict is resolved at ANSWERS (phase 06 CONTEXT.md, decision 13): wave 1 replaces 07-paywall-perks with the live Free and One-time purchase card. The live site shows the image until wave 1 merges.
+None.
 
 ## Last session
+
+PLAN phase 06 (2026-12-10), local session on branch plan/06-1.1-update from main 211b1d5 (ANSWERS PR #59 merged). Wrote PLAN.md (Draft): wave 1 with six tasks (06-01 restores the checks the phase 05 launch work left failing: check-text gains an `alt:` form for the badge's empty alts, the four stale fixtures, and AppStoreBadge's straight apostrophe; 06-02 the app repo's 1.1 Home pair from 116fdd4 with the `suggest` crop re-measured to rows 172 to 1595, UA-1 and UA-2; 06-03 PlanCard.astro in place of 07-paywall-perks on Home and Pricing, its files, crop, and `.shot-panel` deleted; 06-04 Home rows 2 and 3, ReminderBanner.astro, the two-chip SuggestionBanner, comparison rows 5 and 6, and the 04 pair excluded from PhoneFrame's glob; 06-05 the nine-section Features page with Codes and PDFs, Reminders, and Accessibility (FEAT-01) and the `.expires` label; 06-06 the privacy policy, overview, and Support, with check:content's policy check moved to a new privacy.txt fixture) and wave 2 (06-07 to 06-10, the six capture pairs, completed at REVISE). Wrote .planning/phases/06-1.1-update/measure.mjs from phase 04.3's helper (hero, rows, compare, pricing, features, label, shots, wrap); on today's build every check fails only on what wave 1 changes, and wrap passes. Found on main: check-text fails on index, features, pricing, and support, and phase 04's S2 and S9 and phase 04.3's measure hero fail, all from phase 05; S9 and the 04.3 hero, rows, compare, and features checks are superseded in PLAN.md for Jake's approval. `--warning` is 4.41 on `--surface-chip` in light, so the Expires soon label sits on a card (5.07). App repo origin/main still 116fdd4. One BACKLOG item (older one-word last lines on Support and the privacy overview). Planning files only; no site code changed.
+
+## Previous session
 
 ANSWERS phase 06 (2026-12-10), local session on branch answers/06-1.1-update from main d2c951a (DISCUSS PR #58 merged). Recorded Jake's seven answers as decisions 12 to 18 in CONTEXT.md: two waves, each merged to main and published (wave 1 copy, privacy text, live cards, the store Home pair, and removing inaccurate screenshots; wave 2 Jake's 1.1 captures); 07-paywall-perks replaced on Home and Pricing by the live Free and One-time purchase card (UP-1 to UP-3), with its files and the `perks` crop rule deleted, resolving the brief conflict; the app repo's 01-home-suggestion and 08-home-dark become the 01-home pair (source commit recorded in SUMMARY.md at EXECUTE), the 1.0 04-check-what-we-read frame leaves Home until wave 2, and 02-person-top stays on Features until wave 2 (Jake checked its Personal section against 1.1); wave 2 places six light and dark pairs as proposed, with alt text approved before its EXECUTE; Home keeps five rows, Features gains Codes and PDFs and Reminders, and Light and dark becomes Accessibility for FEAT-01; comparison row 6 is added; the policy's Last updated date is the day the wave 1 PR merges. Decision 19 records copy approval: all 71 drafts Approved, with Jake's edits to UH-2 and UPP-5's last sentence applied. Removed the open questions; status Ready. Cleared the Blockers entry. Planning files only; no site code changed.
 
