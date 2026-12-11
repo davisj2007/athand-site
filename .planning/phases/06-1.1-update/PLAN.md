@@ -1,6 +1,6 @@
 # Phase 06: 1.1-update - Plan
 
-Status: Draft
+Status: Approved (Jake, 2026-12-10)
 
 ## Goal
 
@@ -108,7 +108,7 @@ Each EXECUTE PR that places copy lists, under "Claims and citations", every Copy
 
 Copy, privacy, live cards, the 1.1 Home pair, and the removal of the 1.0 frame and the paywall image (decisions 3 and 12). Run the tasks in order: each edits fixtures the next one extends. Wave 1 merges as one PR.
 
-- [ ] 06-01: Restore the checks the launch work left failing
+- [x] 06-01: Restore the checks the launch work left failing
   Requirements: UPD-05, UPD-08 (fixture baseline for every later task)
   Files: scripts/check-text.mjs, src/components/AppStoreBadge.astro, .planning/phases/04-visuals-and-polish/copy/index.txt, features.txt, pricing.txt, support.txt
   Copy entries: none (records the live phase 05 strings)
@@ -120,7 +120,7 @@ Copy, privacy, live cards, the 1.1 Home pair, and the removal of the 1.0 frame a
   Acceptance: check-text passes on all five pages with no page source changed; an `alt:` fixture fails on a page with no empty-alt image and a fixture whose only alt line names another alt still rejects the badge; S2 passes.
   Verify command: `npm run build && for p in index features pricing privacy-overview support; do node scripts/check-text.mjs dist/$p.html .planning/phases/04-visuals-and-polish/copy/$p.txt || exit 1; done && T=$(mktemp) && printf 'alt:\n' > $T && ! node scripts/check-text.mjs dist/404.html $T && printf 'alt: X\n' > $T && ! node scripts/check-text.mjs dist/features.html $T && rm $T && ! grep -rnE "[A-Za-z]'[A-Za-z]" src/pages src/components && git diff --quiet 211b1d5 -- src/pages src/layouts src/styles && test "$(git diff -U0 211b1d5 -- src/components/AppStoreBadge.astro | grep -cE '^[-+][^-+]')" = 2 && npm run check`
 
-- [ ] 06-02: The 1.1 Home pair and its crops
+- [x] 06-02: The 1.1 Home pair and its crops
   Requirements: UPD-05, FEAT-01
   Files: src/assets/shots/01-home-light.png, src/assets/shots/01-home-dark.png, src/styles/site.css, src/pages/index.astro, src/pages/features.astro, .planning/phases/04-visuals-and-polish/copy/index.txt, features.txt
   Copy entries: UA-1, UA-2 (UA-3 unchanged)
@@ -132,7 +132,7 @@ Copy, privacy, live cards, the 1.1 Home pair, and the removal of the 1.0 frame a
   Acceptance: both PNGs equal the app repo's files; the hero shows the 1.1 Home with UA-1 in both themes; the Features pair shows the banner and all of Your People, cut in the gap above Your Vehicles, in both frames; the old alts are gone.
   Verify command: `cmp <(git -C ../athandapp show 116fdd4:docs/store/screenshots/01-home-suggestion.png) src/assets/shots/01-home-light.png && cmp <(git -C ../athandapp show 116fdd4:docs/store/screenshots/08-home-dark.png) src/assets/shots/01-home-dark.png && grep -qF '.frame[data-crop="suggest"] .screen { aspect-ratio: 1320 / 1424; }' src/styles/site.css && grep -qF '.frame[data-crop="suggest"] img { object-position: 50% 11.911%; }' src/styles/site.css && ! grep -rqF 'three suggested records' src && ! grep -rqF 'and the Suggested for you list' src && npm run build && npm run check && node scripts/check-text.mjs dist/index.html .planning/phases/04-visuals-and-polish/copy/index.txt && node scripts/check-text.mjs dist/features.html .planning/phases/04-visuals-and-polish/copy/features.txt && node .planning/phases/06-1.1-update/measure.mjs hero && npm run check:layout && npm run check:a11y`
 
-- [ ] 06-03: The Free and One-time purchase card replaces the paywall image
+- [x] 06-03: The Free and One-time purchase card replaces the paywall image
   Requirements: UPD-06, UPD-05
   Files: src/components/PlanCard.astro (new), src/components/PhoneFrame.astro, src/styles/site.css, src/pages/index.astro, src/pages/pricing.astro, src/assets/shots/07-paywall-perks-light.png and -dark.png (deleted), .planning/phases/04-visuals-and-polish/copy/index.txt, pricing.txt
   Copy entries: UP-1, UP-2, UP-3
@@ -145,7 +145,7 @@ Copy, privacy, live cards, the 1.1 Home pair, and the removal of the 1.0 frame a
   Acceptance: Home and Pricing show the card on a stage in both themes, read as a group named UP-3 holding two lists; no 07-paywall file, reference, crop, or request remains; no price appears; the Pricing page top and Home pricing keep their layout at 320, 390, and 1280.
   Verify command: `test ! -e src/assets/shots/07-paywall-perks-light.png && test ! -e src/assets/shots/07-paywall-perks-dark.png && ! grep -rnE '07-paywall|perks|shot-panel' src && npm run build && npm run check && test -z "$(find dist -name '*07-paywall*')" && node scripts/check-text.mjs dist/index.html .planning/phases/04-visuals-and-polish/copy/index.txt && node scripts/check-text.mjs dist/pricing.html .planning/phases/04-visuals-and-polish/copy/pricing.txt && node .planning/phases/06-1.1-update/measure.mjs pricing && npm run check:layout && npm run check:a11y`
 
-- [ ] 06-04: Home rows 2 and 3, the reminder banner, and the comparison
+- [x] 06-04: Home rows 2 and 3, the reminder banner, and the comparison
   Requirements: UPD-01, UPD-02, UPD-03, UPD-04, UPD-05
   Files: src/components/ReminderBanner.astro (new), src/components/SuggestionBanner.astro, src/components/PhoneFrame.astro, src/styles/site.css, src/pages/index.astro, .planning/phases/04-visuals-and-polish/copy/index.txt, features.txt
   Copy entries: UH-2, UH-4, UH-5, UH-6, UH-7, UC-1 (UH-1 and UH-3 unchanged)
@@ -159,7 +159,7 @@ Copy, privacy, live cards, the 1.1 Home pair, and the removal of the 1.0 frame a
   Acceptance: Home rows and comparison match measure rows and compare in both themes and at 400% zoom; Home loads only 01-home; the 04 pair is in no page and not in dist; "time of day" appears in no Home string or component.
   Verify command: `! grep -rniF 'time of day' src/pages/index.astro src/components && grep -qF '"!../assets/shots/04-check-what-we-read-*.png"' src/components/PhoneFrame.astro && npm run build && npm run check && test -z "$(find dist -name '*04-check-what-we-read*')" && node scripts/check-text.mjs dist/index.html .planning/phases/04-visuals-and-polish/copy/index.txt && node scripts/check-text.mjs dist/features.html .planning/phases/04-visuals-and-polish/copy/features.txt && for c in hero rows compare; do node .planning/phases/06-1.1-update/measure.mjs $c || exit 1; done && npm run check:layout && npm run check:a11y`
 
-- [ ] 06-05: The Features page for 1.1 and FEAT-01
+- [x] 06-05: The Features page for 1.1 and FEAT-01
   Requirements: UPD-01, UPD-02, UPD-03, UPD-04, FEAT-01
   Files: src/pages/features.astro, src/styles/site.css, .planning/phases/04-visuals-and-polish/copy/features.txt
   Copy entries: UF-1 to UF-35, UA-2, UA-3 (UF-2, UF-5, UF-16, UF-17, UF-19, and UF-35 unchanged)
@@ -175,7 +175,7 @@ Copy, privacy, live cards, the 1.1 Home pair, and the removal of the 1.0 frame a
   Acceptance: measure features, label, shots, and wrap pass; the page has nine sections with one stage each; the old anchors #scanning and #suggestions still land on their sections; no Features string names time of day, weekday, Scan to add, or Suggested for you.
   Verify command: `! grep -niE 'time of day|weekday|scan to add|suggested for you|light-and-dark|opened recently' src/pages/features.astro && npm run build && npm run check && node scripts/check-text.mjs dist/features.html .planning/phases/04-visuals-and-polish/copy/features.txt && for c in features label shots wrap; do node .planning/phases/06-1.1-update/measure.mjs $c || exit 1; done && npm run check:links && npm run check:layout && npm run check:a11y`
 
-- [ ] 06-06: Privacy policy, privacy overview, and Support
+- [x] 06-06: Privacy policy, privacy overview, and Support
   Requirements: UPD-01, UPD-02, UPD-03, UPD-04, UPD-07, UPD-08
   Files: src/pages/privacy.astro, src/pages/privacy-overview.astro, src/pages/support.astro, scripts/check-main-text.mjs, .planning/phases/04-visuals-and-polish/copy/privacy.txt (new), privacy-overview.txt, support.txt
   Copy entries: UPP-1 to UPP-9, UPO-1 to UPO-5, US-1 to US-16

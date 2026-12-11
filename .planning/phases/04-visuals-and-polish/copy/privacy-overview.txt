@@ -9,15 +9,15 @@ Your information stays on your iPhone. This page explains, in plain language, wh
 # V5
 What stays on your iPhone
 # V6
-Everything you add to atHand, including your records, scans, and photos, is stored on your iPhone. It leaves your iPhone only inside an encrypted backup file that you choose to export and share.
+!Everything you add to atHand, including your records, scans, and photos, is stored on your iPhone. It leaves your iPhone only inside an encrypted backup file that you choose to export and share.
 # V7
 There is no account and no sign-in, and the developer cannot see your information.
 # V8
-Scanning runs on your iPhone. atHand never sends your scans, photos, recognized text, or anything you enter to any service.
+!Scanning runs on your iPhone. atHand never sends your scans, photos, recognized text, or anything you enter to any service.
 # V9
 When atHand connects to the internet
 # V10
-atHand makes three kinds of connection. None of them carries your records, scans, photos, or anything you type.
+!atHand makes three kinds of connection. None of them carries your records, scans, photos, or anything you type.
 # V11
 Purchases: Apple and RevenueCat
 # V12
@@ -56,3 +56,9 @@ No account and no sign-in.
 Scanning runs on your iPhone.
 # HM19
 The developer added no advertising or tracking tools.
+# Phase 06 (CONTEXT.md, Copy drafts, Approved 2026-12-10): UPO-1 to UPO-5
+Everything you add to atHand, including your records, scans, photos, and PDFs, is stored on your iPhone. It leaves your iPhone only inside an encrypted backup file that you choose to export and share.
+Scanning runs on your iPhone, and so does reading PDFs and QR codes. atHand never sends your scans, photos, PDFs, recognized text, or anything you enter to any service.
+A web address read from a QR code is kept as a link. It opens only when you tap it and confirm the full address.
+atHand makes three kinds of connection. None of them carries your records, scans, photos, PDFs, or anything you type.
+Suggestions use your calendar and location only while Use suggestions is on in atHand’s Settings. Expiration reminders need no permission.

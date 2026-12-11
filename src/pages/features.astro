@@ -7,6 +7,7 @@ import JumpList from "../components/JumpList.astro";
 import PageTop from "../components/PageTop.astro";
 import PhoneFrame from "../components/PhoneFrame.astro";
 import RecordTypes from "../components/RecordTypes.astro";
+import ReminderBanner from "../components/ReminderBanner.astro";
 import ScanCard from "../components/ScanCard.astro";
 import SecretPair from "../components/SecretPair.astro";
 import SuggestionBanner from "../components/SuggestionBanner.astro";
@@ -14,11 +15,13 @@ import SuggestionBanner from "../components/SuggestionBanner.astro";
 const jump = [
   { href: "#records", text: "Records" },
   { href: "#scanning", text: "Scanning" },
+  { href: "#codes-and-pdfs", text: "Codes and PDFs" },
   { href: "#suggestions", text: "Suggestions" },
+  { href: "#reminders", text: "Reminders" },
   { href: "#hidden", text: "Hidden until you need it" },
   { href: "#app-lock", text: "App lock" },
   { href: "#backups", text: "Backups" },
-  { href: "#light-and-dark", text: "Light and dark" },
+  { href: "#accessibility", text: "Accessibility" },
 ];
 ---
 <Base title="Features | atHand" description="What atHand does on iPhone: records for your household, document scanning, suggestions, app lock, and encrypted backups.">
@@ -52,15 +55,48 @@ const jump = [
       <div class="fsec-top">
         <div class="fsec-copy">
           <h2 id="scanning">Scan instead of typing</h2>
-          <p class="fsec-intro">Point your camera at a document, then check what atHand read.</p>
+          <p class="fsec-intro">Tap Keep something, and check what atHand read before it’s saved.</p>
         </div>
         <div class="stage"><ScanCard /></div>
       </div>
       <div class="prose">
+        <p>Keep something, at the bottom of Home, adds any document. Pick what you want to keep, scan it, choose a photo, or choose a PDF, then pick who or what it is for. Not sure what it is? Choose “Not sure? We’ll check,” and atHand works it out when it can, or asks you.</p>
         <p>Scan a driver’s license, passport, insurance card, VIN, vaccine record, utility bill, payment card, or business card.</p>
-        <p>atHand reads the barcode on a driver’s license and the machine-readable lines in a passport, and suggests matches from the text on other documents. Recognition runs on your iPhone.</p>
-        <p>Nothing is saved until you check it. atHand marks any field it is unsure of with “Check this,” and you can correct any field or retake the photo before saving.</p>
-        <p>Start with Scan to add on the home screen and atHand works out what kind of record the document belongs to. It recognizes licenses, passports, VINs, and contact QR codes, and asks you to choose for anything else.</p>
+        <p>atHand reads the barcode on the back of a driver’s license and fills in your name, birth date, address, license number, dates, and more when the card carries them, and keeps photos of the front and back. It reads the machine-readable lines in a passport and suggests matches from the text on other documents. Recognition runs on your iPhone.</p>
+        <p>Nothing is saved until you check it on “Check what we read.” atHand marks any field it is unsure of with “Check this,” and you can correct any field or retake the photo before saving.</p>
+        <p>Anything atHand can’t read can still be kept as a photo or PDF, on a record you pick or in a new custom record.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="fsec" aria-labelledby="codes-and-pdfs">
+    <div class="container">
+      <div class="fsec-top">
+        <div class="fsec-copy">
+          <h2 id="codes-and-pdfs">QR codes, barcodes, and PDFs</h2>
+          <p class="fsec-intro">atHand reads codes and PDFs on your iPhone, and you check what it found.</p>
+        </div>
+        <div class="stage">
+          <div class="mock">
+            <div class="record">
+              <span class="glyph" aria-hidden="true"><Icon name="scan" /></span>
+              <div>
+                <p class="record-name">Read on your iPhone</p>
+              </div>
+            </div>
+            <ul class="fact-list">
+              <li><Icon name="check" size={20} />Wi-Fi codes fill in a home</li>
+              <li><Icon name="check" size={20} />Contact codes fill in a contact</li>
+              <li><Icon name="check" size={20} />Links open only after you confirm</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="prose">
+        <p>When a document carries a QR code or barcode, atHand uses it only when it can tell what it holds. A Wi-Fi code fills in a home’s network name and password, and a contact code fills in a contact. Plain text or a number is kept as a field, and anything else is kept as a photo, with no guess.</p>
+        <p>A web address from a code is kept as a link. It opens only when you tap it and confirm the full address. atHand never opens a link on its own.</p>
+        <p>You can choose a PDF from Files for any document. atHand reads blood type from a medical record PDF, from its text or a scanned page, and shows the line it found so you can check it before saving. Other PDFs are kept on the record without being read.</p>
+        <p>Codes and PDFs are read on your iPhone, and nothing is sent.</p>
       </div>
     </div>
   </section>
@@ -76,9 +112,40 @@ const jump = [
       </div>
       <div class="prose">
         <p>atHand can suggest a record when it is likely to help, such as before an appointment on your calendar.</p>
-        <p>Suggestions use the time of day, whether it is a weekday or the weekend, the records you opened recently, and, if you allow them, your calendar and location. Matching runs on your iPhone.</p>
+        <p>Suggestions come from your calendar and your location, if you allow them. atHand compares upcoming event titles with a keyword list and works out what kind of place you are near, on your iPhone.</p>
         <p>If you allow location, Apple’s geocoding service receives your location to return the name of a nearby place. <a href="/privacy-overview.html">Read how atHand handles your information</a>.</p>
-        <p>The suggestion banner says only that your information is ready. It never names a category, such as medical. When nothing matches with confidence, atHand shows no banner, and you can turn suggestions off at any time.</p>
+        <p>A suggestion banner says only that your information is ready. It never names a category, such as medical. When nothing matches with confidence, atHand shows no banner.</p>
+        <p>Use suggestions, in Settings, is on by default, and you can turn it off at any time. While it is off, atHand doesn’t read your calendar or location. Expiration reminders still show.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="fsec" aria-labelledby="reminders">
+    <div class="container">
+      <div class="fsec-top">
+        <div class="fsec-copy">
+          <h2 id="reminders">Reminders before things expire</h2>
+          <p class="fsec-intro">Home tells you before a license, passport, or insurance card expires.</p>
+        </div>
+        <div class="stage stage-stack">
+          <ReminderBanner />
+          <div class="mock">
+            <div class="record">
+              <span class="badge" aria-hidden="true">P</span>
+              <div>
+                <p class="record-name">Sam Rivera</p>
+                <p class="record-sub">Self</p>
+                <p class="expires"><Icon name="clock" size={20} />Expires soon</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="prose">
+        <p>atHand keeps expiration dates for driver’s licenses, passports, TSA PreCheck and Global Entry, insurance cards, vehicle registrations, and pet vaccines, read from a scan or entered by hand.</p>
+        <p>A reminder shows on Home 6 months before a passport expires and 60 days before anything else does, and stays after the date has passed until you change it. The record shows an “Expires soon” or “Expired” label beside the date.</p>
+        <p>Reminders name the document and whose it is, such as “Your passport expires in 45 days.” Unlike a suggestion banner, they say what they are about.</p>
+        <p>Reminders show whether suggestions are on or off, and need no permission. Dismiss one and it comes back at the next step: 30 days before the date, then on the date. atHand doesn’t send notifications, so you see reminders when you open the app.</p>
       </div>
     </div>
   </section>
@@ -154,20 +221,23 @@ const jump = [
     </div>
   </section>
 
-  <section class="fsec" aria-labelledby="light-and-dark">
+  <section class="fsec" aria-labelledby="accessibility">
     <div class="container">
       <div class="fsec-top">
         <div class="fsec-copy">
-          <h2 id="light-and-dark">Light and dark</h2>
-          <p class="fsec-intro">Light or dark, your choice.</p>
+          <h2 id="accessibility">Accessibility</h2>
+          <p class="fsec-intro">Works with VoiceOver and larger text, in light or dark.</p>
         </div>
         <div class="stage theme-pair">
-          <PhoneFrame shot="01-home" crop="suggest" theme="light" caption="Light" alt="Close view of the atHand home screen in Light appearance, with the Flight to Denver banner and the Suggested for you list." />
+          <PhoneFrame shot="01-home" crop="suggest" theme="light" caption="Light" alt="Close view of the atHand home screen in Light appearance, with the Flight to Denver banner and Your People." />
           <PhoneFrame shot="01-home" crop="suggest" theme="dark" caption="Dark" alt="The same view in Dark appearance." />
         </div>
       </div>
       <div class="prose">
-        <p>atHand follows your iPhone’s appearance, or you can choose Light or Dark in Settings.</p>
+        <p>Every button and field in atHand has a VoiceOver label, and screens read in a logical order. Hidden numbers are read as hidden until you reveal them.</p>
+        <p>On Home, a two-finger double-tap opens Keep something, and VoiceOver reaches the Keep something button last, where it sits on the screen.</p>
+        <p>Text grows with your iPhone’s text size, up to a limit that keeps every screen usable. Tap targets are at least 44 points, and color never carries meaning on its own.</p>
+        <p>atHand follows your iPhone’s appearance, or you can choose Light or Dark in Settings. Both meet WCAG AA contrast.</p>
       </div>
     </div>
   </section>

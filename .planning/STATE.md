@@ -1,17 +1,16 @@
 # State
 
-Current phase: 06 (1.1-update). Current step: PLAN done (2026-12-10); PLAN.md Draft. Next step is EXECUTE wave 1.
+Current phase: 06 (1.1-update). Current step: EXECUTE wave 1 done (2026-12-10); PLAN.md Approved; 06-01 to 06-06 checked. Wave 2 (06-07 to 06-10) waits on captures and a REVISE.
 Phases 01, 02, 03, 04, 04.2, 04.3, and 05 are Done. Phase 04.1 is folded into 06 (FEAT-01 moved, unchanged).
 
 ## Next action
 
-1. Jake reviews and merges the PLAN PR (branch plan/06-1.1-update), including the Superseded checks in PLAN.md.
-2. Then: EXECUTE phase 06 wave 1 (06-01 to 06-06), with the prompt stating Jake approves the plan.
+1. Jake merges the wave 1 EXECUTE PR (branch execute/06-1.1-update-wave1) today, 2026-12-10, since the policy reads "Last updated: December 10, 2026" (decision 18). If it cannot merge today, ask for a one-line REVISE of the date before merging.
+2. Jake puts the six capture pairs in handoff/screenshots-1.1/, then: REVISE phase 06 to complete 06-07 to 06-10 (crops, alt text drafts, verify commands).
 
 ## Waiting on Jake
 
-- Review and merge the PLAN PR (branch plan/06-1.1-update); approve the plan and its Superseded checks in the EXECUTE prompt.
-- Wave 1 EXECUTE: merge the wave 1 PR the same day it is opened, since 06-06 sets the privacy policy's Last updated date to that day (decision 18).
+- Merge the wave 1 EXECUTE PR the same day it is opened (decision 18).
 - Wave 2 only: the six capture pairs in handoff/screenshots-1.1/ (02-person-top, 04-check-what-we-read, 08-reminder, 09-keep-something, 10-check-wifi, 11-check-pdf, each -light.png and -dark.png), then a REVISE session to complete 06-07 to 06-10 and approval of their alt text before wave 2's EXECUTE (decision 15).
 - App repo, outside this site: the stale app version line at athand-project-brief.md:3 (already in the app repo's BACKLOG.md).
 
@@ -20,6 +19,10 @@ Phases 01, 02, 03, 04, 04.2, 04.3, and 05 are Done. Phase 04.1 is folded into 06
 None.
 
 ## Last session
+
+EXECUTE phase 06 wave 1 (2026-12-10), local session on branch execute/06-1.1-update-wave1 from main 9926688 (PLAN PR #60 merged; Jake approved the plan and its Superseded checks in the prompt). PLAN.md set Approved. Completed 06-01 to 06-06, one commit each, plus one 06-05 fix commit: check-text's `alt:` form and the phase 05 fixtures restored; the app repo's 1.1 Home pair from 116fdd4 (sha256 values in SUMMARY.md) with the `suggest` crop at rows 172 to 1595; PlanCard.astro in place of 07-paywall-perks on Home and Pricing (PNGs, crop, and `.shot-panel` deleted); Home rows 2 and 3, ReminderBanner.astro, the two-chip suggestion banner, and comparison rows 5 and 6 (04 pair excluded from the build until wave 2); Features with nine sections (Codes and PDFs, Reminders, Accessibility for FEAT-01) and the Expires soon label; the privacy policy (Last updated: December 10, 2026), overview, and Support, with the policy pinned by the new privacy.txt fixture. Every verify command and the README Checks pass, and so do VERIFY's S2, S6″, S8′, S9′, S14″, S20, S26′, S33, S34 to S37, S39 to S41 (S38 needs the merge). Deviations in SUMMARY.md: three fixture lines kept positive because the old string is part of the new one (features FE30, Support S41's answer) or made `!` though not listed (FE13); `.mock .expires` in place of `.expires`; the Reminders card no longer stretches to 17rem tall in the column stage. No blockers; no BACKLOG items added.
+
+## Previous session
 
 PLAN phase 06 (2026-12-10), local session on branch plan/06-1.1-update from main 211b1d5 (ANSWERS PR #59 merged). Wrote PLAN.md (Draft): wave 1 with six tasks (06-01 restores the checks the phase 05 launch work left failing: check-text gains an `alt:` form for the badge's empty alts, the four stale fixtures, and AppStoreBadge's straight apostrophe; 06-02 the app repo's 1.1 Home pair from 116fdd4 with the `suggest` crop re-measured to rows 172 to 1595, UA-1 and UA-2; 06-03 PlanCard.astro in place of 07-paywall-perks on Home and Pricing, its files, crop, and `.shot-panel` deleted; 06-04 Home rows 2 and 3, ReminderBanner.astro, the two-chip SuggestionBanner, comparison rows 5 and 6, and the 04 pair excluded from PhoneFrame's glob; 06-05 the nine-section Features page with Codes and PDFs, Reminders, and Accessibility (FEAT-01) and the `.expires` label; 06-06 the privacy policy, overview, and Support, with check:content's policy check moved to a new privacy.txt fixture) and wave 2 (06-07 to 06-10, the six capture pairs, completed at REVISE). Wrote .planning/phases/06-1.1-update/measure.mjs from phase 04.3's helper (hero, rows, compare, pricing, features, label, shots, wrap); on today's build every check fails only on what wave 1 changes, and wrap passes. Found on main: check-text fails on index, features, pricing, and support, and phase 04's S2 and S9 and phase 04.3's measure hero fail, all from phase 05; S9 and the 04.3 hero, rows, compare, and features checks are superseded in PLAN.md for Jake's approval. `--warning` is 4.41 on `--surface-chip` in light, so the Expires soon label sits on a card (5.07). App repo origin/main still 116fdd4. One BACKLOG item (older one-word last lines on Support and the privacy overview). Planning files only; no site code changed.
 

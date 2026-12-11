@@ -3,8 +3,9 @@
 // "href: U" requires a link to U inside <main>; "!X" must not appear in the
 // main text; "alt: X" requires an <img> inside <main> whose alt is X, and when
 // a fixture has any "alt:" line, every <img> inside <main> must carry one of
-// those alts; any other line must appear in the main text. Blank and "#" lines
-// are skipped.
+// those alts; "alt:" with nothing after the colon requires an <img> inside
+// <main> whose alt is empty and allows empty alts; any other line must appear
+// in the main text. Blank and "#" lines are skipped.
 // Usage: node scripts/check-text.mjs <dist html file> <fixture file>
 import { existsSync, readFileSync } from "node:fs";
 
@@ -89,7 +90,7 @@ for (const line of lines) {
   } else if (line.startsWith("href: ")) {
     const want = line.slice(6);
     if (!hrefs.includes(want)) failures.push(`href: ${want}`);
-  } else if (line.startsWith("alt: ")) {
+  } else if (line === "alt:" || line.startsWith("alt: ")) {
     const want = line.slice(5);
     wantAlts.push(want);
     if (!alts.includes(want)) failures.push(`alt: ${want}`);

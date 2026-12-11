@@ -4,8 +4,10 @@ import Chips from "../components/Chips.astro";
 import AppStoreBadge from "../components/AppStoreBadge.astro";
 import Icon from "../components/Icon.astro";
 import PhoneFrame from "../components/PhoneFrame.astro";
+import PlanCard from "../components/PlanCard.astro";
 import PrivacyBand from "../components/PrivacyBand.astro";
 import RecordTypes from "../components/RecordTypes.astro";
+import ReminderBanner from "../components/ReminderBanner.astro";
 import ScanCard from "../components/ScanCard.astro";
 import SecretPair from "../components/SecretPair.astro";
 import SuggestionBanner from "../components/SuggestionBanner.astro";
@@ -26,7 +28,8 @@ const compare = [
   { q: "Records for the whole household in one place", cells: [["No", "Photos can share an album, but they are not organized by record."], ["Partly", "Up to you to set up, and not organized by record."], ["Yes", "A record for each person, vehicle, pet, and home."]] },
   { q: "Locked behind Face ID", cells: [["Partly", "Only if you move them to a locked album."], ["Varies", "Some apps can lock individual notes."], ["Yes", "Face ID, Touch ID, or your passcode."]] },
   { q: "No account to create", cells: [["Yes", "Taking a photo needs no account."], ["Varies", "Depends on the app."], ["Yes", "No account and no sign-in."]] },
-  { q: "Suggests a record when it can help", cells: [["No", "You look it up yourself."], ["No", "You look it up yourself."], ["Yes", "From the time of day and, if you allow them, your calendar and location."]] },
+  { q: "Suggests a record when it can help", cells: [["No", "You look it up yourself."], ["No", "You look it up yourself."], ["Yes", "From your calendar and location, if you allow them."]] },
+  { q: "Reminds you before a document expires", cells: [["No", "You check the dates yourself."], ["No", "You check the dates yourself."], ["Yes", "Before a license, passport, insurance card, registration, or vaccine expires."]] },
 ];
 
 // SoftwareApplication structured data (decision 16): no offers, price, rating, or download URL.
@@ -57,7 +60,7 @@ const ld = {
         <div class="store-slot"><AppStoreBadge /></div>
       </div>
       <div class="hero-shot">
-        <PhoneFrame shot="01-home" crop="full" hero alt="The atHand home screen. A banner reads “Flight to Denver, your recommended info is ready.” Below it are a search field, three suggested records, Your People with Sam Rivera, and Your Vehicles with a 2020 Honda Civic." />
+        <PhoneFrame shot="01-home" crop="full" hero alt="The atHand home screen. A banner reads “Flight to Denver, your recommended info is ready.” Below it are a search field, Your People with Sam Rivera and Jordan Rivera, Your Vehicles with a 2020 Honda Civic, Your Pets with Biscuit, and a Keep something button at the bottom." />
       </div>
     </div>
   </section>
@@ -104,19 +107,18 @@ const ld = {
         <li class="f-split">
           <div class="f-copy">
             <h3>Scan instead of typing</h3>
-            <p>Licenses, passports, insurance cards, VINs, and more. You check every field before it is saved.</p>
+            <p>Tap Keep something to scan a license, passport, or insurance card, choose a photo, or choose a PDF. atHand reads QR codes too, and you check what it read before anything is saved.</p>
           </div>
           <div class="stage">
             <ScanCard />
-            <PhoneFrame shot="04-check-what-we-read" crop="fields" class="frame-sm" alt="The “Check what we read” screen after scanning an insurance card. It shows the card photo with a Retake photo link and three fields read from it: Member ID, Group number, and Insurance phone." />
           </div>
         </li>
         <li class="f-center">
           <div class="f-copy">
             <h3>The right record at the right time</h3>
-            <p>Suggestions from the time of day and, if you allow them, your calendar and location.</p>
+            <p>Suggestions from your calendar and location, if you allow them, and a reminder before a license, passport, or insurance card expires.</p>
           </div>
-          <div class="stage"><SuggestionBanner /></div>
+          <div class="stage"><SuggestionBanner /><ReminderBanner /></div>
         </li>
         <li class="f-split flip">
           <div class="f-copy">
@@ -181,9 +183,7 @@ const ld = {
         <p class="section-line">Your own record is free. One purchase unlocks everything else. No subscription, no ads, no account.</p>
         <p><a class="cta" href="/pricing.html">See pricing<Icon name="arrow" size={20} /></a></p>
       </div>
-      <div class="shot-panel">
-        <PhoneFrame shot="07-paywall-perks" crop="perks" alt="The atHand unlock screen, headed “Unlock everything atHand knows.” Its list reads: add your household, vehicles, pets, homes, and more; scan documents for every record, not just yours; your information stays on this device; one purchase, no subscription, no ads, no account." />
-      </div>
+      <div class="stage"><PlanCard /></div>
     </div>
   </section>
 
