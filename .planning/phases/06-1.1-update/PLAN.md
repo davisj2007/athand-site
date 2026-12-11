@@ -145,7 +145,7 @@ Copy, privacy, live cards, the 1.1 Home pair, and the removal of the 1.0 frame a
   Acceptance: Home and Pricing show the card on a stage in both themes, read as a group named UP-3 holding two lists; no 07-paywall file, reference, crop, or request remains; no price appears; the Pricing page top and Home pricing keep their layout at 320, 390, and 1280.
   Verify command: `test ! -e src/assets/shots/07-paywall-perks-light.png && test ! -e src/assets/shots/07-paywall-perks-dark.png && ! grep -rnE '07-paywall|perks|shot-panel' src && npm run build && npm run check && test -z "$(find dist -name '*07-paywall*')" && node scripts/check-text.mjs dist/index.html .planning/phases/04-visuals-and-polish/copy/index.txt && node scripts/check-text.mjs dist/pricing.html .planning/phases/04-visuals-and-polish/copy/pricing.txt && node .planning/phases/06-1.1-update/measure.mjs pricing && npm run check:layout && npm run check:a11y`
 
-- [ ] 06-04: Home rows 2 and 3, the reminder banner, and the comparison
+- [x] 06-04: Home rows 2 and 3, the reminder banner, and the comparison
   Requirements: UPD-01, UPD-02, UPD-03, UPD-04, UPD-05
   Files: src/components/ReminderBanner.astro (new), src/components/SuggestionBanner.astro, src/components/PhoneFrame.astro, src/styles/site.css, src/pages/index.astro, .planning/phases/04-visuals-and-polish/copy/index.txt, features.txt
   Copy entries: UH-2, UH-4, UH-5, UH-6, UH-7, UC-1 (UH-1 and UH-3 unchanged)

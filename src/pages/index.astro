@@ -7,6 +7,7 @@ import PhoneFrame from "../components/PhoneFrame.astro";
 import PlanCard from "../components/PlanCard.astro";
 import PrivacyBand from "../components/PrivacyBand.astro";
 import RecordTypes from "../components/RecordTypes.astro";
+import ReminderBanner from "../components/ReminderBanner.astro";
 import ScanCard from "../components/ScanCard.astro";
 import SecretPair from "../components/SecretPair.astro";
 import SuggestionBanner from "../components/SuggestionBanner.astro";
@@ -27,7 +28,8 @@ const compare = [
   { q: "Records for the whole household in one place", cells: [["No", "Photos can share an album, but they are not organized by record."], ["Partly", "Up to you to set up, and not organized by record."], ["Yes", "A record for each person, vehicle, pet, and home."]] },
   { q: "Locked behind Face ID", cells: [["Partly", "Only if you move them to a locked album."], ["Varies", "Some apps can lock individual notes."], ["Yes", "Face ID, Touch ID, or your passcode."]] },
   { q: "No account to create", cells: [["Yes", "Taking a photo needs no account."], ["Varies", "Depends on the app."], ["Yes", "No account and no sign-in."]] },
-  { q: "Suggests a record when it can help", cells: [["No", "You look it up yourself."], ["No", "You look it up yourself."], ["Yes", "From the time of day and, if you allow them, your calendar and location."]] },
+  { q: "Suggests a record when it can help", cells: [["No", "You look it up yourself."], ["No", "You look it up yourself."], ["Yes", "From your calendar and location, if you allow them."]] },
+  { q: "Reminds you before a document expires", cells: [["No", "You check the dates yourself."], ["No", "You check the dates yourself."], ["Yes", "Before a license, passport, insurance card, registration, or vaccine expires."]] },
 ];
 
 // SoftwareApplication structured data (decision 16): no offers, price, rating, or download URL.
@@ -105,19 +107,18 @@ const ld = {
         <li class="f-split">
           <div class="f-copy">
             <h3>Scan instead of typing</h3>
-            <p>Licenses, passports, insurance cards, VINs, and more. You check every field before it is saved.</p>
+            <p>Tap Keep something to scan a license, passport, or insurance card, choose a photo, or choose a PDF. atHand reads QR codes too, and you check what it read before anything is saved.</p>
           </div>
           <div class="stage">
             <ScanCard />
-            <PhoneFrame shot="04-check-what-we-read" crop="fields" class="frame-sm" alt="The “Check what we read” screen after scanning an insurance card. It shows the card photo with a Retake photo link and three fields read from it: Member ID, Group number, and Insurance phone." />
           </div>
         </li>
         <li class="f-center">
           <div class="f-copy">
             <h3>The right record at the right time</h3>
-            <p>Suggestions from the time of day and, if you allow them, your calendar and location.</p>
+            <p>Suggestions from your calendar and location, if you allow them, and a reminder before a license, passport, or insurance card expires.</p>
           </div>
-          <div class="stage"><SuggestionBanner /></div>
+          <div class="stage"><SuggestionBanner /><ReminderBanner /></div>
         </li>
         <li class="f-split flip">
           <div class="f-copy">

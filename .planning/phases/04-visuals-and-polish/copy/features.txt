@@ -107,7 +107,7 @@ XYZ000000000
 Group number
 00000
 Example suggestion banner: Flight to Denver, your recommended info is ready
-Time of day
+!Time of day
 Your calendar, if you allow it
 Your location, if you allow it
 Masked
