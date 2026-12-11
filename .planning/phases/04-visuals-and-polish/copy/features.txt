@@ -103,13 +103,13 @@ Homes
 Financial accounts
 Contacts
 Custom records
+# R2-1 to R2-4 left the Scanning stage in phase 06 wave 2 (06-08); “Check what we read” stays in UF-7
 Check what we read
-Change anything that’s wrong before you save.
-What we read
-Member ID
-XYZ000000000
-Group number
-00000
+!Change anything that’s wrong before you save.
+!What we read
+!Member ID
+!XYZ000000000
+!Group number
 Example suggestion banner: Flight to Denver, your recommended info is ready
 !Time of day
 Your calendar, if you allow it
@@ -144,8 +144,12 @@ alt:
 Tap Keep something, and check what atHand read before it’s saved.
 Keep something, at the bottom of Home, adds any document. Pick what you want to keep, scan it, choose a photo, or choose a PDF, then pick who or what it is for. Not sure what it is? Choose “Not sure? We’ll check,” and atHand works it out when it can, or asks you.
 atHand reads the barcode on the back of a driver’s license and fills in your name, birth date, address, license number, dates, and more when the card carries them, and keeps photos of the front and back. It reads the machine-readable lines in a passport and suggests matches from the text on other documents. Recognition runs on your iPhone.
-Nothing is saved until you check it on “Check what we read.” atHand marks any field it is unsure of with “Check this,” and you can correct any field or retake the photo before saving.
+# UF-7 changed in phase 06 wave 2 (06-08; Jake, 2026-12-11)
+!Nothing is saved until you check it on “Check what we read.” atHand marks any field it is unsure of with “Check this,” and you can correct any field or retake the photo before saving.
+Nothing is saved until you check it. On “Check what we read,” atHand marks any field it is unsure of with “Check this,” and you can correct any field or retake the photo before saving.
 Anything atHand can’t read can still be kept as a photo or PDF, on a record you pick or in a new custom record.
+# UA-6 (phase 06 wave 2, 06-08): the 09-keep-something frame on the Scanning stage
+alt: The “What do you want to keep?” sheet. Below the title are a “Not sure? We’ll check” option and a People group listing Driver’s license, Passport, Health insurance card, and Medical record, each with what atHand reads from it.
 # Codes and PDFs: UF-9 to UF-15
 QR codes, barcodes, and PDFs
 atHand reads codes and PDFs on your iPhone, and you check what it found.

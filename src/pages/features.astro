@@ -8,7 +8,6 @@ import PageTop from "../components/PageTop.astro";
 import PhoneFrame from "../components/PhoneFrame.astro";
 import RecordTypes from "../components/RecordTypes.astro";
 import ReminderBanner from "../components/ReminderBanner.astro";
-import ScanCard from "../components/ScanCard.astro";
 import SecretPair from "../components/SecretPair.astro";
 import SuggestionBanner from "../components/SuggestionBanner.astro";
 
@@ -57,13 +56,13 @@ const jump = [
           <h2 id="scanning">Scan instead of typing</h2>
           <p class="fsec-intro">Tap Keep something, and check what atHand read before it’s saved.</p>
         </div>
-        <div class="stage"><ScanCard /></div>
+        <div class="stage"><PhoneFrame shot="09-keep-something" crop="keep" alt="The “What do you want to keep?” sheet. Below the title are a “Not sure? We’ll check” option and a People group listing Driver’s license, Passport, Health insurance card, and Medical record, each with what atHand reads from it." /></div>
       </div>
       <div class="prose">
         <p>Keep something, at the bottom of Home, adds any document. Pick what you want to keep, scan it, choose a photo, or choose a PDF, then pick who or what it is for. Not sure what it is? Choose “Not sure? We’ll check,” and atHand works it out when it can, or asks you.</p>
         <p>Scan a driver’s license, passport, insurance card, VIN, vaccine record, utility bill, payment card, or business card.</p>
         <p>atHand reads the barcode on the back of a driver’s license and fills in your name, birth date, address, license number, dates, and more when the card carries them, and keeps photos of the front and back. It reads the machine-readable lines in a passport and suggests matches from the text on other documents. Recognition runs on your iPhone.</p>
-        <p>Nothing is saved until you check it on “Check what we read.” atHand marks any field it is unsure of with “Check this,” and you can correct any field or retake the photo before saving.</p>
+        <p>Nothing is saved until you check it. On “Check what we read,” atHand marks any field it is unsure of with “Check this,” and you can correct any field or retake the photo before saving.</p>
         <p>Anything atHand can’t read can still be kept as a photo or PDF, on a record you pick or in a new custom record.</p>
       </div>
     </div>

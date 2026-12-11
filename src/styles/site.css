@@ -401,6 +401,10 @@ footer.site a:hover { text-decoration-thickness: 2px; }
 .frame[data-crop="fields"] img { object-position: 50% 23.243%; }
 .frame[data-crop="lock"] .screen { aspect-ratio: 1320 / 1388; }
 .frame[data-crop="lock"] img { object-position: 50% 87.027%; }
+/* keep keeps rows 240 to 2125 of 09-keep-something (the sheet from Cancel
+   through the People group, ending above Vehicles). */
+.frame[data-crop="keep"] .screen { aspect-ratio: 1320 / 1886; }
+.frame[data-crop="keep"] img { object-position: 50% 24.44%; }
 :is(.frame, .pair) figcaption {
   margin-top: var(--space-3);
   text-align: center;
